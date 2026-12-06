@@ -40,15 +40,17 @@ export function usePWAStatus() {
     };
   }, []);
 
-  const promptInstall = async () => {
+  const promptInstall = async (): Promise<'accepted' | 'dismissed' | null> => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const choiceResult = await deferredPrompt.userChoice;
-      if (choiceResult.outcome === 'accepted') {
+      if (choiceResult?.outcome === 'accepted') {
         setIsInstallable(false);
       }
       setDeferredPrompt(null);
+      return choiceResult?.outcome || null;
     }
+    return null;
   };
 
   return {

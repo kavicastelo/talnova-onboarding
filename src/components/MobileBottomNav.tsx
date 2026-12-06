@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,11 +13,14 @@ import {
   Laptop,
   Workflow,
   BarChart2,
-  Menu
+  Menu,
+  Smartphone
 } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import { Capability } from '../utils/rbac';
 import { useSidebar } from './Sidebar';
+import { triggerHaptic } from '../utils/mobileBridge';
+import { MobileAppExperienceModal } from './mobile/MobileAppExperienceModal';
 
 export interface MobileNavItem {
   title: string;
@@ -24,6 +28,7 @@ export interface MobileNavItem {
   icon: React.ComponentType<{ className?: string }>;
   featureFlag?: string;
   capability?: Capability;
+  badge?: number | string | null;
 }
 
 export function MobileBottomNav() {
@@ -32,6 +37,7 @@ export function MobileBottomNav() {
   const { role, can, hasFeature } = useRole();
   const { toggleSidebar } = useSidebar();
   const { t } = useTranslation(['nav', 'common']);
+  const [showAppHub, setShowAppHub] = useState(false);
 
   let navItems: MobileNavItem[] = [
     { title: 'Home', url: '/', icon: LayoutDashboard },
@@ -76,35 +82,69 @@ export function MobileBottomNav() {
   });
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-md border-t border-border px-2 py-1.5 flex justify-around items-center">
-      {filteredNavItems.map((item) => {
-        const Icon = item.icon;
-        const isActive = location.pathname === item.url;
-        return (
-          <button
-            key={item.title}
-            onClick={() => navigate(item.url)}
-            className={`flex flex-col items-center justify-center p-1.5 rounded-lg transition-colors ${
-              isActive
-                ? 'text-primary font-semibold'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Icon className="h-5 w-5" />
-            <span className="text-[10px] mt-0.5">{item.title}</span>
-          </button>
-        );
-      })}
+    <>
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-md border-t border-border px-2 py-1.5 pb-[calc(0.4rem+env(safe-area-inset-bottom,0px))] flex justify-around items-center shadow-lg">
+        {filteredNavItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = location.pathname === item.url;
+          return (
+            <button
+              key={item.title}
+              onClick={() => {
+                triggerHaptic('light');
+                navigate(item.url);
+              }}
+              className={`relative flex flex-col items-center justify-center p-1.5 rounded-lg transition-all ${
+                isActive
+                  ? 'text-primary font-semibold scale-105'
+                  : 'text-muted-foreground hover:text-foreground active:scale-95'
+              }`}
+            >
+              <Icon className="h-5 w-5" />
+              <span className="text-[10px] mt-0.5">{item.title}</span>
+              {isActive && (
+                <span className="absolute bottom-0 h-0.5 w-4 bg-primary rounded-full" />
+              )}
+            </button>
+          );
+        })}
 
-      <button
-        onClick={toggleSidebar}
-        className="flex flex-col items-center justify-center p-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
-        aria-label={t('nav:openNavMenu', 'Open Navigation Menu')}
-      >
-        <Menu className="h-5 w-5" />
-        <span className="text-[10px] mt-0.5">{t('nav:more', 'More')}</span>
-      </button>
-    </div>
+        {/* Mobile App Hub Trigger */}
+        <button
+          onClick={() => {
+            triggerHaptic('medium');
+            setShowAppHub(true);
+          }}
+          className="flex flex-col items-center justify-center p-1.5 rounded-lg text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 transition-colors active:scale-95"
+          aria-label="Open Mobile Apps Hub"
+          title="Talnova Mobile Apps"
+        >
+          <div className="relative">
+            <Smartphone className="h-5 w-5" />
+            <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          </div>
+          <span className="text-[10px] mt-0.5 font-medium">Apps</span>
+        </button>
+
+        {/* More Menu */}
+        <button
+          onClick={() => {
+            triggerHaptic('light');
+            toggleSidebar();
+          }}
+          className="flex flex-col items-center justify-center p-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-colors active:scale-95"
+          aria-label={t('nav:openNavMenu', 'Open Navigation Menu')}
+        >
+          <Menu className="h-5 w-5" />
+          <span className="text-[10px] mt-0.5">{t('nav:more', 'More')}</span>
+        </button>
+      </div>
+
+      <MobileAppExperienceModal
+        isOpen={showAppHub}
+        onClose={() => setShowAppHub(false)}
+      />
+    </>
   );
 }
 

@@ -54,6 +54,10 @@ vi.mock('../components/PWAInstallBanner', () => ({
   PWAInstallBanner: () => null,
 }));
 
+vi.mock('../components/mobile/MobileAppExperienceModal', () => ({
+  MobileAppExperienceModal: () => null,
+}));
+
 vi.mock('../components/CommandPalette', () => ({
   CommandPalette: () => null,
   useCommandPaletteHotkey: () => undefined,
@@ -106,6 +110,7 @@ vi.mock('react-i18next', () => {
     useTranslation: () => ({
       t: (key: string, defaultVal?: string) => map[key] || defaultVal || key,
     }),
+    initReactI18next: { type: '3rdParty', init: () => {} },
   };
 });
 

@@ -84,7 +84,8 @@ import {
   Inbox as InboxIcon,
   Package as PackageIcon,
   Sliders,
-  Upload
+  Upload,
+  Smartphone
 } from
   'lucide-react';
 import { Button } from './Button';
@@ -111,6 +112,7 @@ import { PWAInstallBanner } from './PWAInstallBanner';
 import { getAccessToken, clearAccessToken } from '../api/client';
 import { secureStorage } from '../utils/secureStorage';
 import { MobileBottomNav } from './MobileBottomNav';
+import { MobileAppExperienceModal } from './mobile/MobileAppExperienceModal';
 import {
   Dialog,
   DialogContent,
@@ -603,6 +605,7 @@ export function AppShell() {
   };
   const { setOpen, isMobile } = useSidebar();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [mobileModalOpen, setMobileModalOpen] = useState(false);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
 
   const handleNavClick = (url: string) => (e: React.MouseEvent) => {
@@ -799,8 +802,8 @@ export function AppShell() {
                   {settings?.logoUrl ? (
                     <img src={settings.logoUrl} alt="Logo" className="h-8 w-8 rounded-md object-contain border p-0.5 bg-white shrink-0" />
                   ) : (
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground font-semibold">
-                      {settings?.orgName ? settings.orgName.charAt(0).toUpperCase() : 'T'}
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white border border-border/50 p-1 shadow-xs">
+                      <img src="/assets/logos/talnova-icon.png" alt="Talnova" className="h-full w-full object-contain" />
                     </div>
                   )}
                   <div className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
@@ -966,6 +969,10 @@ export function AppShell() {
           <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur lg:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <SidebarTrigger />
+              <div className="flex items-center gap-2 sm:hidden">
+                <img src="/assets/logos/talnova-icon.png" alt="Talnova" className="h-6 w-6 object-contain" />
+                <span className="text-sm font-bold tracking-tight bg-gradient-to-r from-indigo-500 to-indigo-600 bg-clip-text text-transparent">Talnova</span>
+              </div>
               <div className="hidden min-w-0 sm:block">
                 <Breadcrumb>
                   <BreadcrumbList>
@@ -1027,6 +1034,18 @@ export function AppShell() {
                 aria-label={t('search', 'Search…')}>
 
                 <Search className="h-5 w-5" />
+              </Button>
+
+              {/* Mobile Apps Hub */}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setMobileModalOpen(true)}
+                className="hidden lg:flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground border border-border/50 hover:bg-muted/50 px-2.5 h-8"
+                title="Talnova Mobile Apps for iOS, Android & PWA"
+              >
+                <Smartphone className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                <span>Mobile Apps</span>
               </Button>
 
               {/* Language Switcher */}
@@ -1181,6 +1200,7 @@ export function AppShell() {
         </DialogContent>
       </Dialog>
       <MobileBottomNav />
+      <MobileAppExperienceModal isOpen={mobileModalOpen} onClose={() => setMobileModalOpen(false)} />
       <SessionTimeoutWatcher />
     </>
   );

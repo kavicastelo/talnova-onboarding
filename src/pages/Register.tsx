@@ -165,13 +165,13 @@ export function Register() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0B0F19] px-4 py-12 sm:px-6 lg:px-8">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
       {/* Background radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.12),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(99,102,241,0.12),transparent_40%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.08),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(99,102,241,0.08),transparent_40%)]" />
 
       {/* Card Container */}
-      <div className="relative w-full max-w-lg space-y-8 rounded-2xl border border-white/10 bg-white/[0.03] p-8 shadow-2xl backdrop-blur-md">
-        
+      <div className="relative w-full max-w-lg space-y-8 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-200/60 text-slate-900">
+
         {/* ========================================================= */}
         {/* INVITATION ACCEPTANCE VIEW                                */}
         {/* ========================================================= */}
@@ -179,20 +179,20 @@ export function Register() {
           <div>
             {isVerifying ? (
               <div className="py-12 flex flex-col items-center justify-center space-y-4 text-center">
-                <Loader2 className="h-10 w-10 animate-spin text-indigo-500" />
-                <p className="text-sm text-gray-400">{t('register.invitation.verifying')}</p>
+                <Loader2 className="h-10 w-10 animate-spin text-indigo-600" />
+                <p className="text-sm text-slate-500">{t('register.invitation.verifying')}</p>
               </div>
             ) : inviteError ? (
               <div className="py-6 flex flex-col items-center justify-center space-y-4 text-center">
-                <div className="h-14 w-14 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center">
+                <div className="h-14 w-14 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center">
                   <AlertCircle className="h-8 w-8" />
                 </div>
-                <h2 className="text-xl font-bold text-white">{t('register.invitation.invalidTitle')}</h2>
-                <p className="text-xs text-gray-400 max-w-sm leading-relaxed">
+                <h2 className="text-xl font-bold text-slate-900">{t('register.invitation.invalidTitle')}</h2>
+                <p className="text-xs text-slate-600 max-w-sm leading-relaxed">
                   {inviteError}
                 </p>
                 <div className="pt-2">
-                  <Button asChild variant="outline" className="border-white/10 text-white hover:bg-white/5">
+                  <Button asChild variant="outline" className="border-slate-200 text-slate-700 hover:bg-slate-50">
                     <Link to="/login">{t('register.invitation.goToSignIn')}</Link>
                   </Button>
                 </div>
@@ -203,45 +203,45 @@ export function Register() {
                   {inviteData.organizationLogo ? (
                     <img src={inviteData.organizationLogo} alt={inviteData.organizationName} className="h-10 object-contain mb-3" />
                   ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 p-2.5 shadow-lg shadow-indigo-500/20 mb-3">
-                      <Building2 className="h-full w-full text-white" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50 border border-slate-200 p-2 shadow-xs mb-3">
+                      <img src="/assets/logos/talnova-icon.png" alt="Talnova" className="h-full w-full object-contain" />
                     </div>
                   )}
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-3">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-3">
                     <ShieldCheck className="h-3.5 w-3.5" /> {t('register.invitation.badge')}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                     {t('register.invitation.welcome', { name: inviteData.fullName || inviteData.firstName || t('register.invitation.welcomeFallback') })}
                   </h2>
-                  <p className="mt-1.5 text-xs sm:text-sm text-gray-400 max-w-sm">
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 max-w-sm">
                     {t('register.invitation.invitedNotice', { org: inviteData.organizationName })}
                   </p>
                 </div>
 
                 <form className="mt-8 space-y-4" onSubmit={handleAcceptInvitation}>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.invitation.accountEmail')}
                     </label>
                     <div className="relative mt-1">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <Mail className="h-4 w-4" />
                       </span>
                       <input
                         type="email"
                         disabled
                         value={inviteData.email}
-                        className="block w-full rounded-lg border border-white/10 bg-white/[0.02] py-2.5 pl-10 pr-4 text-sm text-gray-300 cursor-not-allowed outline-none"
+                        className="block w-full rounded-lg border border-slate-200 bg-slate-100 py-2.5 pl-10 pr-4 text-sm text-slate-500 cursor-not-allowed outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.invitation.createPassword')}
                     </label>
                     <div className="relative mt-1">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <Lock className="h-4 w-4" />
                       </span>
                       <input
@@ -250,33 +250,32 @@ export function Register() {
                         value={invitePassword}
                         onChange={(e) => setInvitePassword(e.target.value)}
                         placeholder={t('register.invitation.passwordPlaceholder')}
-                        className={`block w-full rounded-lg border bg-white/[0.05] py-2.5 pl-10 pr-10 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:ring-2 ${
-                          invitePassword.length > 0 && invitePassword.length < 8
-                            ? 'border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20'
-                            : 'border-white/10 focus:border-indigo-500 focus:ring-indigo-500/20'
-                        }`}
+                        className={`block w-full rounded-lg border bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:ring-2 ${invitePassword.length > 0 && invitePassword.length < 8
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                            : 'border-slate-200 focus:border-indigo-600 focus:ring-indigo-500/20'
+                          }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-white"
+                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
                     </div>
                     {invitePassword.length > 0 && invitePassword.length < 8 && (
-                      <p className="mt-1 text-xs text-rose-400 font-medium">
+                      <p className="mt-1 text-xs text-rose-600 font-medium">
                         {t('register.invitation.passwordMinLength')}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.invitation.confirmPassword')}
                     </label>
                     <div className="relative mt-1">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <Lock className="h-4 w-4" />
                       </span>
                       <input
@@ -285,15 +284,14 @@ export function Register() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder={t('register.invitation.confirmPasswordPlaceholder')}
-                        className={`block w-full rounded-lg border bg-white/[0.05] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:ring-2 ${
-                          confirmPassword.length > 0 && confirmPassword !== invitePassword
-                            ? 'border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20'
-                            : 'border-white/10 focus:border-indigo-500 focus:ring-indigo-500/20'
-                        }`}
+                        className={`block w-full rounded-lg border bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:ring-2 ${confirmPassword.length > 0 && confirmPassword !== invitePassword
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                            : 'border-slate-200 focus:border-indigo-600 focus:ring-indigo-500/20'
+                          }`}
                       />
                     </div>
                     {confirmPassword.length > 0 && confirmPassword !== invitePassword && (
-                      <p className="mt-1 text-xs text-rose-400 font-medium">
+                      <p className="mt-1 text-xs text-rose-600 font-medium">
                         {t('register.invitation.passwordsDoNotMatch')}
                       </p>
                     )}
@@ -302,7 +300,7 @@ export function Register() {
                   <Button
                     type="submit"
                     disabled={acceptLoading || invitePassword.length < 8 || invitePassword !== confirmPassword}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-indigo-600 py-2.5 text-white hover:from-indigo-600 hover:to-indigo-700 mt-6 font-medium shadow-lg shadow-indigo-500/20"
+                    className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-indigo-700 py-2.5 text-white hover:from-indigo-700 hover:to-indigo-800 mt-6 font-medium shadow-md shadow-indigo-500/20"
                   >
                     {acceptLoading ? (
                       <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -316,9 +314,9 @@ export function Register() {
                 </form>
 
                 <div className="text-center mt-6">
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-500">
                     {t('register.invitation.alreadySet')}{' '}
-                    <Link to="/login" className="font-semibold text-indigo-400 hover:text-indigo-300">
+                    <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
                       {t('register.invitation.signInDirectly')}
                     </Link>
                   </p>
@@ -332,32 +330,37 @@ export function Register() {
           /* ========================================================= */
           <>
             <div className="flex flex-col items-center justify-center text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-indigo-500 p-2.5 shadow-lg shadow-emerald-500/20">
-                <Building2 className="h-full w-full text-white" />
+              <div className="relative mb-3 flex items-center justify-center">
+                <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 opacity-20 blur-xl pointer-events-none" />
+                <img
+                  src="/assets/logos/talnova-icon.png"
+                  alt="Talnova"
+                  className="relative h-12 sm:h-14 object-contain drop-shadow-xs"
+                />
               </div>
-              <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white">
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                 {t('register.title')}
               </h2>
-              <p className="mt-2 text-sm text-gray-400">
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
                 {t('register.subtitle')}
               </p>
             </div>
 
             {/* Steps indicator */}
             <div className="flex items-center justify-center gap-2">
-              <div className={`h-2 w-12 rounded-full transition-all ${step === 1 ? 'bg-indigo-500' : 'bg-white/20'}`} />
-              <div className={`h-2 w-12 rounded-full transition-all ${step === 2 ? 'bg-indigo-500' : 'bg-white/20'}`} />
+              <div className={`h-2 w-12 rounded-full transition-all ${step === 1 ? 'bg-indigo-600' : 'bg-slate-200'}`} />
+              <div className={`h-2 w-12 rounded-full transition-all ${step === 2 ? 'bg-indigo-600' : 'bg-slate-200'}`} />
             </div>
 
             {step === 1 ? (
               <form className="mt-8 space-y-6" onSubmit={handleNextStep}>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.orgName')}
                     </label>
                     <div className="relative mt-1">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <Building2 className="h-4 w-4" />
                       </span>
                       <input
@@ -366,17 +369,17 @@ export function Register() {
                         value={orgName}
                         onChange={(e) => autoGenerateSlug(e.target.value)}
                         placeholder={t('register.orgNamePlaceholder', 'Acme Corp')}
-                        className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                        className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.workspaceUrl')}
                     </label>
-                    <div className="relative mt-1 flex rounded-lg shadow-sm">
-                      <span className="inline-flex items-center rounded-l-lg border border-r-0 border-white/10 bg-white/[0.02] px-3 text-sm text-gray-500">
+                    <div className="relative mt-1 flex rounded-lg shadow-2xs">
+                      <span className="inline-flex items-center rounded-l-lg border border-r-0 border-slate-200 bg-slate-100 px-3 text-sm text-slate-600">
                         talnova.app/
                       </span>
                       <input
@@ -385,17 +388,17 @@ export function Register() {
                         value={orgSlug}
                         onChange={(e) => setOrgSlug(e.target.value)}
                         placeholder={t('register.workspaceUrlPlaceholder', 'acme-corp')}
-                        className="block w-full rounded-r-lg border border-white/10 bg-white/[0.05] py-2.5 px-3 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                        className="block w-full rounded-r-lg border border-slate-200 bg-slate-50/50 py-2.5 px-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.supportEmail')}
                     </label>
                     <div className="relative mt-1">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <Mail className="h-4 w-4" />
                       </span>
                       <input
@@ -403,7 +406,7 @@ export function Register() {
                         value={supportEmail}
                         onChange={(e) => setSupportEmail(e.target.value)}
                         placeholder={t('register.supportEmailPlaceholder')}
-                        className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                        className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
                       />
                     </div>
                   </div>
@@ -411,7 +414,7 @@ export function Register() {
 
                 <Button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-emerald-500 to-emerald-600 py-2.5 text-white hover:from-emerald-600 hover:to-emerald-700"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 py-2.5 text-white hover:from-emerald-700 hover:to-emerald-800 shadow-md shadow-emerald-600/20"
                 >
                   {t('register.continue')}
                   <ArrowRight className="h-4 w-4" />
@@ -422,11 +425,11 @@ export function Register() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                         {t('register.firstName')}
                       </label>
                       <div className="relative mt-1">
-                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                           <User className="h-4 w-4" />
                         </span>
                         <input
@@ -435,13 +438,13 @@ export function Register() {
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
                           placeholder={t('register.firstNamePlaceholder')}
-                          className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                          className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                         {t('register.lastName')}
                       </label>
                       <input
@@ -450,17 +453,17 @@ export function Register() {
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                         placeholder={t('register.lastNamePlaceholder')}
-                        className="mt-1 block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 px-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                        className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 px-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.email')}
                     </label>
                     <div className="relative mt-1">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <Mail className="h-4 w-4" />
                       </span>
                       <input
@@ -469,17 +472,17 @@ export function Register() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t('register.emailPlaceholder')}
-                        className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                        className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                       {t('register.password')}
                     </label>
                     <div className="relative mt-1">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <Lock className="h-4 w-4" />
                       </span>
                       <input
@@ -488,15 +491,14 @@ export function Register() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder={t('register.passwordPlaceholder')}
-                        className={`block w-full rounded-lg border bg-white/[0.05] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:ring-2 ${
-                          password.length > 0 && password.length < 8
-                            ? 'border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20'
-                            : 'border-white/10 focus:border-indigo-500 focus:ring-indigo-500/20'
-                        }`}
+                        className={`block w-full rounded-lg border bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:bg-white focus:ring-2 ${password.length > 0 && password.length < 8
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                            : 'border-slate-200 focus:border-indigo-600 focus:ring-indigo-500/20'
+                          }`}
                       />
                     </div>
                     {password.length > 0 && password.length < 8 && (
-                      <p id="password-hint" className="mt-1 text-xs text-rose-500 font-medium">
+                      <p id="password-hint" className="mt-1 text-xs text-rose-600 font-medium">
                         {t('register.passwordHint')}
                       </p>
                     )}
@@ -508,7 +510,7 @@ export function Register() {
                     type="button"
                     variant="outline"
                     onClick={() => setStep(1)}
-                    className="flex items-center justify-center gap-2 rounded-lg border-white/10 bg-transparent text-white hover:bg-white/5"
+                    className="flex items-center justify-center gap-2 rounded-lg border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                   >
                     <ArrowLeft className="h-4 w-4" />
                     {t('register.back')}
@@ -516,7 +518,7 @@ export function Register() {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-indigo-600 py-2.5 text-white hover:from-indigo-600 hover:to-indigo-700"
+                    className="flex-1 flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-indigo-700 py-2.5 text-white hover:from-indigo-700 hover:to-indigo-800 shadow-md shadow-indigo-600/20"
                   >
                     {loading ? (
                       <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -532,9 +534,9 @@ export function Register() {
             )}
 
             <div className="text-center">
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-slate-500">
                 {t('register.alreadyHave')}{' '}
-                <Link to="/login" className="font-semibold text-indigo-400 hover:text-indigo-300">
+                <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
                   {t('register.signIn')}
                 </Link>
               </p>

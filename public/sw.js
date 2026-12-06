@@ -1,9 +1,17 @@
 /* eslint-env serviceworker */
-const CACHE_NAME = 'talnova-v3';
+const CACHE_NAME = 'talnova-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/favicon.ico',
+  '/pwa-192x192.png',
+  '/pwa-512x512.png',
+  '/assets/favicon/favicon.svg',
+  '/assets/favicon/favicon-96x96.png',
+  '/assets/favicon/apple-touch-icon.png',
+  '/assets/logos/talnova-full.png',
+  '/assets/logos/talnova-icon.png',
   '/src/index.tsx',
   '/src/index.css'
 ];

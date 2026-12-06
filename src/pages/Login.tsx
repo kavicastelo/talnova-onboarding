@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Eye, EyeOff, Shield, Lock, Mail, ArrowRight, KeyRound, CheckCircle2, User } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, ArrowRight, KeyRound, CheckCircle2, User } from 'lucide-react';
 import { Button } from '../components/Button';
 import { useRole } from '../context/RoleContext';
 import { applyProfileLanguage } from '../context/LanguageContext';
@@ -114,7 +114,7 @@ export function Login() {
     }
 
     syncAuthRoles(userRole as any, backendRoles as any);
-    refreshFeatures().catch(() => {});
+    refreshFeatures().catch(() => { });
     toast.success(t('login.success'));
 
     // In-memory credential scrubbing
@@ -237,18 +237,23 @@ export function Login() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0B0F19] px-4 py-12 sm:px-6 lg:px-8">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.08),transparent_40%)]" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.08),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.05),transparent_40%)]" />
 
-      <div className="relative w-full max-w-md space-y-8 rounded-2xl border border-white/10 bg-white/[0.03] p-8 shadow-2xl backdrop-blur-md">
+      <div className="relative w-full max-w-md space-y-8 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-200/60">
         <div className="flex flex-col items-center justify-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 p-2.5 shadow-lg shadow-indigo-500/20">
-            <Shield className="h-full w-full text-white" />
+          <div className="relative mb-3 flex items-center justify-center">
+            <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 opacity-20 blur-xl pointer-events-none" />
+            <img
+              src="/assets/logos/talnova-icon.png"
+              alt="Talnova"
+              className="relative h-12 sm:h-14 object-contain drop-shadow-sm"
+            />
           </div>
-          <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white">
+          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             {t('login.title')}
           </h2>
-          <p className="mt-2 text-sm text-gray-400">
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
             {t('login.subtitle')}
           </p>
         </div>
@@ -257,15 +262,15 @@ export function Login() {
           <div className="space-y-4 rounded-md">
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                   {t('login.identifierLabel', { defaultValue: 'Email, Employee ID, or Phone' })}
                 </label>
                 {discoveringSSO && (
-                  <span className="text-[11px] text-indigo-400 animate-pulse">{t('login.checkingSso')}</span>
+                  <span className="text-[11px] text-indigo-600 animate-pulse">{t('login.checkingSso')}</span>
                 )}
               </div>
               <div className="relative mt-1">
-                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                   {email.includes('@') ? <Mail className="h-4 w-4" /> : <User className="h-4 w-4" />}
                 </span>
                 <input
@@ -279,7 +284,7 @@ export function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t('login.identifierPlaceholder', { defaultValue: 'name@company.com, EMP-1049, or +15550199' })}
-                  className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                  className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
             </div>
@@ -288,18 +293,18 @@ export function Login() {
             {ssoDiscovery && (ssoDiscovery.ssoEnabled || ssoDiscovery.enabled) && (
               <div
                 id="sso-discovery-banner"
-                className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-4 backdrop-blur-sm space-y-3 transition-all duration-300"
+                className="rounded-xl border border-indigo-200 bg-indigo-50/80 p-4 space-y-3 transition-all duration-300"
               >
                 <div className="flex items-start gap-3">
-                  <div className="rounded-lg bg-indigo-500/20 p-2 text-indigo-400 mt-0.5">
+                  <div className="rounded-lg bg-indigo-100 p-2 text-indigo-600 mt-0.5">
                     <KeyRound className="h-5 w-5" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-sm font-semibold text-white flex items-center gap-1.5">
+                    <h4 className="text-sm font-semibold text-indigo-950 flex items-center gap-1.5">
                       {t('login.ssoAvailable')}
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     </h4>
-                    <p className="text-xs text-gray-300 leading-relaxed">
+                    <p className="text-xs text-indigo-800/80 leading-relaxed">
                       {t('login.ssoSubtitle')}
                     </p>
                   </div>
@@ -309,7 +314,7 @@ export function Login() {
                   id="sso-sign-in-button"
                   disabled={ssoInitiating}
                   onClick={handleSSOInitiate}
-                  className="w-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-white hover:from-indigo-600 hover:to-indigo-700 py-2.5 font-medium shadow-md shadow-indigo-500/20 flex items-center justify-center gap-2"
+                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 font-medium shadow-sm flex items-center justify-center gap-2"
                 >
                   {ssoInitiating ? (
                     <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -321,7 +326,7 @@ export function Login() {
                   )}
                 </Button>
                 {ssoDiscovery.enforceSSO && (
-                  <p className="text-[11px] text-amber-300/90 text-center font-medium">
+                  <p className="text-[11px] text-amber-700 text-center font-medium">
                     {t('login.ssoEnforced')}
                   </p>
                 )}
@@ -332,15 +337,15 @@ export function Login() {
             {(!ssoDiscovery || !ssoDiscovery.enforceSSO) && (
               <div id="standard-password-section">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                     {t('login.passwordLabel')}
                   </label>
-                  <Link to="/forgot-password" className="text-xs font-medium text-indigo-400 hover:text-indigo-300">
+                  <Link to="/forgot-password" className="text-xs font-medium text-indigo-600 hover:text-indigo-700">
                     {t('login.forgotPassword')}
                   </Link>
                 </div>
                 <div className="relative mt-1">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                     <Lock className="h-4 w-4" />
                   </span>
                   <input
@@ -354,12 +359,12 @@ export function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={t('login.passwordPlaceholder')}
-                    className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-10 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-500/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-300"
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -373,7 +378,7 @@ export function Login() {
               id="standard-login-submit"
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-indigo-600 py-2.5 text-white hover:from-indigo-600 hover:to-indigo-700"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 py-2.5 text-white hover:bg-indigo-700 shadow-sm"
             >
               {loading ? (
                 <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -388,9 +393,9 @@ export function Login() {
         </form>
 
         <div className="flex items-center justify-between">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-slate-500">
             {t('login.noWorkspace')}{' '}
-            <Link to="/register" className="font-semibold text-emerald-400 hover:text-emerald-300">
+            <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
               {t('login.createOrg')}
             </Link>
           </p>
@@ -402,37 +407,37 @@ export function Login() {
       {showFirstLoginModal && (
         <div
           id="first-login-modal-overlay"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm animate-in fade-in duration-200"
         >
           <div
             id="first-login-modal"
-            className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#0F172A] p-6 sm:p-8 shadow-2xl backdrop-blur-xl"
+            className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500/20 to-indigo-500/20 p-2.5 text-amber-400 border border-amber-500/30">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 p-2.5 text-amber-600 border border-amber-200">
                 <KeyRound className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="text-lg font-bold text-slate-900">
                   {t('login.firstLoginTitle', 'Set Your Permanent Password')}
                 </h3>
-                <p className="text-xs text-amber-400/90 font-medium">
+                <p className="text-xs text-amber-600 font-medium">
                   First-Time Authentication Required
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed mb-6">
+            <p className="text-xs text-slate-600 leading-relaxed mb-6">
               {t('login.firstLoginSubtitle', 'Your account was provisioned with a temporary password. Please set a new secure password before accessing your workspace.')}
             </p>
 
             <form onSubmit={handleFirstLoginChangePassword} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                   {t('login.newPasswordLabel', 'New Password')}
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                     <Lock className="h-4 w-4" />
                   </span>
                   <input
@@ -449,12 +454,12 @@ export function Login() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-10 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-500/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-300"
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
                   >
                     {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -462,11 +467,11 @@ export function Login() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                   {t('login.confirmPasswordLabel', 'Confirm New Password')}
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                     <Lock className="h-4 w-4" />
                   </span>
                   <input
@@ -483,28 +488,28 @@ export function Login() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="block w-full rounded-lg border border-white/10 bg-white/[0.05] py-2.5 pl-10 pr-10 text-sm text-white placeholder-gray-500 outline-none ring-offset-[#0B0F19] transition-all hover:border-white/20 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="block w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all hover:border-slate-300 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-500/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-300"
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600"
                   >
                     {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
 
-              <div className="rounded-lg border border-white/5 bg-white/[0.02] p-3 text-[11px] text-gray-400 space-y-1">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <div className={`h-1.5 w-1.5 rounded-full ${newPassword.length >= 8 ? 'bg-emerald-400' : 'bg-gray-500'}`} />
-                  <span className={newPassword.length >= 8 ? 'text-emerald-400 font-medium' : ''}>
+                  <div className={`h-1.5 w-1.5 rounded-full ${newPassword.length >= 8 ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+                  <span className={newPassword.length >= 8 ? 'text-emerald-600 font-medium' : ''}>
                     At least 8 characters long
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <div className={`h-1.5 w-1.5 rounded-full ${confirmPassword && newPassword === confirmPassword ? 'bg-emerald-400' : 'bg-gray-500'}`} />
-                  <span className={confirmPassword && newPassword === confirmPassword ? 'text-emerald-400 font-medium' : ''}>
+                  <div className={`h-1.5 w-1.5 rounded-full ${confirmPassword && newPassword === confirmPassword ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+                  <span className={confirmPassword && newPassword === confirmPassword ? 'text-emerald-600 font-medium' : ''}>
                     Passwords match
                   </span>
                 </div>
@@ -517,7 +522,7 @@ export function Login() {
                   variant="outline"
                   onClick={handleCancelFirstLogin}
                   disabled={isChangingPassword}
-                  className="w-full sm:w-auto flex-1 border-white/10 text-gray-300 hover:bg-white/5 hover:text-white"
+                  className="w-full sm:w-auto flex-1 border-slate-200 text-slate-700 hover:bg-slate-50"
                 >
                   {t('login.cancelSignOutBtn', 'Cancel & Sign Out')}
                 </Button>
@@ -525,7 +530,7 @@ export function Login() {
                   id="first-login-submit-btn"
                   type="submit"
                   disabled={isChangingPassword || newPassword.length < 8 || newPassword !== confirmPassword}
-                  className="w-full sm:w-auto flex-1 bg-gradient-to-r from-indigo-500 to-indigo-600 text-white hover:from-indigo-600 hover:to-indigo-700 shadow-md shadow-indigo-500/20"
+                  className="w-full sm:w-auto flex-1 bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm"
                 >
                   {isChangingPassword ? (
                     <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent mx-auto" />
