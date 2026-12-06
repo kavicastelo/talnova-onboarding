@@ -205,19 +205,19 @@ export function KnowledgeBaseSlideshow() {
 
   if (isLoading) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-zinc-950 text-white">
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-slate-50 text-slate-900">
         <RefreshCw className="h-10 w-10 animate-spin text-primary" />
-        <p className="mt-4 text-zinc-400 text-sm">{t('slideshow.loading')}</p>
+        <p className="mt-4 text-slate-500 text-sm">{t('slideshow.loading')}</p>
       </div>
     );
   }
 
   if (isError || articles.length === 0) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-zinc-950 text-white p-6 text-center">
-        <BookOpen className="h-16 w-16 text-zinc-600 mb-4" />
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-slate-50 text-slate-900 p-6 text-center">
+        <BookOpen className="h-16 w-16 text-slate-400 mb-4" />
         <h2 className="text-2xl font-bold">{t('slideshow.emptyTitle')}</h2>
-        <p className="text-zinc-400 max-w-md mt-2">
+        <p className="text-slate-500 max-w-md mt-2">
           {t('slideshow.emptySubtitle')}
         </p>
         <Button onClick={() => navigate('/kb')} className="mt-6">
@@ -232,13 +232,13 @@ export function KnowledgeBaseSlideshow() {
   return (
     <div 
       ref={containerRef}
-      className="flex h-screen w-screen flex-col bg-zinc-950 text-zinc-100 overflow-hidden font-sans select-none"
+      className="flex h-screen w-screen flex-col bg-slate-100 text-slate-900 overflow-hidden font-sans select-none"
     >
       {/* Top Header */}
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-zinc-800/60 bg-zinc-900/90 px-6 backdrop-blur-md z-10">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white/95 px-6 backdrop-blur-md z-10 shadow-2xs">
         <div className="flex items-center gap-3">
-          <BookOpen className="h-5 w-5 text-indigo-400" />
-          <span className="text-sm font-semibold tracking-wider uppercase text-zinc-400">
+          <BookOpen className="h-5 w-5 text-indigo-600" />
+          <span className="text-sm font-semibold tracking-wider uppercase text-slate-500">
             {t('slideshow.displayBoard')}
           </span>
         </div>
@@ -249,7 +249,7 @@ export function KnowledgeBaseSlideshow() {
             data-testid="slideshow-article-select"
             value={selectedArticleIndex}
             onChange={(e) => handleSelectArticle(Number(e.target.value))}
-            className="bg-zinc-800 text-zinc-200 border border-zinc-700 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            className="bg-slate-50 text-slate-800 border border-slate-200 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
           >
             {articles.map((art: any, i: number) => (
               <option key={art.id} value={i}>
@@ -259,8 +259,8 @@ export function KnowledgeBaseSlideshow() {
           </select>
 
           {/* Slide speed selector */}
-          <div className="flex items-center gap-1.5 bg-zinc-800 px-3 py-1.5 rounded-md border border-zinc-700">
-            <Clock className="h-4 w-4 text-zinc-400" />
+          <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-200">
+            <Clock className="h-4 w-4 text-slate-400" />
             <select 
               value={intervalMs}
               onChange={(e) => {
@@ -268,7 +268,7 @@ export function KnowledgeBaseSlideshow() {
                 elapsedRef.current = 0;
                 setProgress(0);
               }}
-              className="bg-transparent text-zinc-200 text-xs focus:outline-none cursor-pointer"
+              className="bg-transparent text-slate-700 text-xs focus:outline-none cursor-pointer"
             >
               <option value={3000}>3s</option>
               <option value={5000}>5s</option>
@@ -285,7 +285,7 @@ export function KnowledgeBaseSlideshow() {
             variant="ghost" 
             size="icon" 
             onClick={toggleFullscreen}
-            className="text-zinc-400 hover:text-white hover:bg-zinc-800"
+            className="text-slate-500 hover:text-slate-900 hover:bg-slate-100"
             title={t('slideshow.toggleFullscreen')}
           >
             {isFullscreen ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
@@ -295,7 +295,7 @@ export function KnowledgeBaseSlideshow() {
             variant="ghost" 
             size="icon" 
             onClick={() => navigate('/kb')}
-            className="text-zinc-400 hover:text-white hover:bg-zinc-800"
+            className="text-slate-500 hover:text-slate-900 hover:bg-slate-100"
             title={t('slideshow.exitSlideshow')}
           >
             <X className="h-5 w-5" />
@@ -304,22 +304,22 @@ export function KnowledgeBaseSlideshow() {
       </div>
 
       {/* Progress Bar */}
-      <div className="h-1 w-full bg-zinc-800 shrink-0">
+      <div className="h-1 w-full bg-slate-200 shrink-0">
         <div 
-          className={`h-full transition-all duration-75 ease-linear ${isHeld ? 'bg-amber-500' : 'bg-indigo-500'}`}
+          className={`h-full transition-all duration-75 ease-linear ${isHeld ? 'bg-amber-500' : 'bg-indigo-600'}`}
           style={{ width: `${progress}%` }}
         />
       </div>
 
       {/* Main Presentation Area */}
-      <div className="flex-1 flex items-center justify-center p-8 relative bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950">
+      <div className="flex-1 flex items-center justify-center p-8 relative bg-gradient-to-br from-slate-100 via-slate-50 to-slate-100">
         
         {/* Navigation - Left Arrow */}
         <button 
           data-testid="slideshow-prev-btn"
           aria-label={t('slideshow.prevSlide')}
           onClick={handlePrev}
-          className="absolute left-6 w-14 h-14 rounded-full flex items-center justify-center bg-zinc-900/60 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all hover:scale-105 z-10"
+          className="absolute left-6 w-14 h-14 rounded-full flex items-center justify-center bg-white/80 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-white shadow-md transition-all hover:scale-105 z-10"
         >
           <ChevronLeft className="h-8 w-8" />
         </button>
@@ -330,15 +330,15 @@ export function KnowledgeBaseSlideshow() {
             data-testid="slideshow-card"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="w-full h-full border border-zinc-800 bg-zinc-900/40 backdrop-blur-sm shadow-2xl relative flex flex-col justify-center px-16 py-12"
+            className="w-full h-full border border-slate-200/90 bg-white shadow-xl relative flex flex-col justify-center px-16 py-12 rounded-2xl"
           >
             
             {/* Background branding accent */}
-            <div className="absolute top-0 left-0 w-2 h-full bg-indigo-500/80 rounded-l-lg" />
+            <div className="absolute top-0 left-0 w-2 h-full bg-indigo-600 rounded-l-2xl" />
             
             {/* Pulsing HOLD ACTIVE or PAUSED Badge */}
             {isHeld && (
-              <div className="absolute top-6 right-6 flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full text-xs font-semibold text-amber-400 animate-pulse uppercase tracking-wider z-20">
+              <div className="absolute top-6 right-6 flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full text-xs font-semibold text-amber-700 animate-pulse uppercase tracking-wider z-20">
                 <span className="h-2 w-2 rounded-full bg-amber-500 animate-ping" />
                 {isHovered ? t('slideshow.holdActive') : t('slideshow.paused')}
               </div>
@@ -349,32 +349,32 @@ export function KnowledgeBaseSlideshow() {
               {currentSlide?.type === 'title' ? (
                 // Slide 0: Title Cover
                 <div className="space-y-6 animate-fade-in max-w-3xl">
-                  <span className="inline-flex items-center rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 ring-1 ring-inset ring-indigo-500/20">
+                  <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
                     {currentSlide.category}
                   </span>
-                  <h1 data-testid="slideshow-slide-title" className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                  <h1 data-testid="slideshow-slide-title" className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
                     {currentSlide.title}
                   </h1>
-                  <div className="h-1 w-24 bg-indigo-500/40 mx-auto" />
-                  <p className="text-lg md:text-xl text-zinc-400 font-light leading-relaxed">
+                  <div className="h-1 w-24 bg-indigo-600/30 mx-auto" />
+                  <p className="text-lg md:text-xl text-slate-600 font-light leading-relaxed">
                     {currentSlide.summary}
                   </p>
                 </div>
               ) : (
                 // Slides 1..N: Content
                 <div className="space-y-6 animate-fade-in max-w-3xl w-full">
-                  <span className="text-xs uppercase tracking-widest text-zinc-500 font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-slate-400 font-semibold">
                     {selectedArticle?.title}
                   </span>
 
                   {currentSlide?.contentType === 'callout' ? (
-                    <div className="rounded-lg bg-indigo-500/5 border border-indigo-500/10 p-8 text-left">
-                      <p className="text-xl md:text-2xl text-indigo-200 font-medium leading-relaxed italic">
+                    <div className="rounded-lg bg-indigo-50/70 border border-indigo-100 p-8 text-left">
+                      <p className="text-xl md:text-2xl text-indigo-900 font-medium leading-relaxed italic">
                         "{currentSlide.content}"
                       </p>
                     </div>
                   ) : currentSlide?.contentType === 'code' ? (
-                    <pre className="rounded-lg bg-zinc-950 p-6 text-left border border-zinc-800 overflow-x-auto font-mono text-sm text-green-400">
+                    <pre className="rounded-lg bg-slate-900 p-6 text-left border border-slate-800 overflow-x-auto font-mono text-sm text-emerald-400">
                       <code>{currentSlide.content}</code>
                     </pre>
                   ) : currentSlide?.contentType === 'image' ? (
@@ -382,17 +382,17 @@ export function KnowledgeBaseSlideshow() {
                       <img 
                         src={currentSlide.embedUrl || '/placeholder.png'} 
                         alt={t('slideshow.slideAsset')} 
-                        className="max-h-[350px] mx-auto rounded-lg border border-zinc-800 object-contain shadow-lg"
+                        className="max-h-[350px] mx-auto rounded-lg border border-slate-200 object-contain shadow-md"
                       />
                       {currentSlide.content && (
-                        <p className="text-lg text-zinc-300 font-light leading-relaxed">
+                        <p className="text-lg text-slate-600 font-light leading-relaxed">
                           {currentSlide.content}
                         </p>
                       )}
                     </div>
                   ) : (
                     // Regular Text/Markdown block
-                    <p className="text-2xl md:text-3xl text-zinc-200 font-light leading-relaxed tracking-wide text-center whitespace-pre-line">
+                    <p className="text-2xl md:text-3xl text-slate-800 font-light leading-relaxed tracking-wide text-center whitespace-pre-line">
                       {currentSlide?.content}
                     </p>
                   )}
@@ -401,11 +401,11 @@ export function KnowledgeBaseSlideshow() {
             </CardContent>
 
             {/* Slide counter */}
-            <div className="absolute bottom-6 right-8 text-xs font-mono text-zinc-500">
+            <div className="absolute bottom-6 right-8 text-xs font-mono text-slate-400">
               {t('slideshow.slideCounter', { current: currentSlideIndex + 1, total: slides.length })}
             </div>
             
-            <div className="absolute bottom-6 left-8 text-xs font-semibold text-zinc-500 uppercase tracking-widest">
+            <div className="absolute bottom-6 left-8 text-xs font-semibold text-slate-400 uppercase tracking-widest">
               Talnova
             </div>
           </Card>
@@ -416,15 +416,15 @@ export function KnowledgeBaseSlideshow() {
           data-testid="slideshow-next-btn"
           aria-label={t('slideshow.nextSlide')}
           onClick={handleNext}
-          className="absolute right-6 w-14 h-14 rounded-full flex items-center justify-center bg-zinc-900/60 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all hover:scale-105 z-10"
+          className="absolute right-6 w-14 h-14 rounded-full flex items-center justify-center bg-white/80 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-white shadow-md transition-all hover:scale-105 z-10"
         >
           <ChevronRight className="h-8 w-8" />
         </button>
       </div>
 
       {/* Control Bar */}
-      <div className="h-16 shrink-0 flex items-center justify-between border-t border-zinc-800/60 bg-zinc-900/90 px-8 z-10">
-        <div className="text-xs text-zinc-500 font-mono">
+      <div className="h-16 shrink-0 flex items-center justify-between border-t border-slate-200 bg-white/95 px-8 z-10">
+        <div className="text-xs text-slate-500 font-mono">
           {t('slideshow.autoAdvance', { seconds: intervalMs / 1000 })}
         </div>
 
@@ -434,13 +434,13 @@ export function KnowledgeBaseSlideshow() {
             variant="outline" 
             size="icon" 
             onClick={() => setIsPlaying(!isPlaying)}
-            className="w-12 h-12 rounded-full border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700"
+            className="w-12 h-12 rounded-full border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-2xs"
           >
             {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
           </Button>
         </div>
 
-        <div className="text-xs text-zinc-400 font-medium">
+        <div className="text-xs text-slate-500 font-medium">
           {t('slideshow.articleCounter', { current: selectedArticleIndex + 1, total: articles.length })}
         </div>
       </div>

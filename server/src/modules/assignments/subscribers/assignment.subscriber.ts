@@ -6,7 +6,11 @@ import EmployeeAssignmentService from "../services/assignment.service.js";
 
 const assignmentService = new EmployeeAssignmentService(new EmployeeAssignmentRepository());
 
+let assignmentSubscribersRegistered = false;
+
 export function registerAssignmentSubscribers() {
+  if (assignmentSubscribersRegistered) return;
+  assignmentSubscribersRegistered = true;
   const isValidId = (id: any) => typeof id === "string" && mongoose.Types.ObjectId.isValid(id);
 
   // Listen for TASK_COMPLETED

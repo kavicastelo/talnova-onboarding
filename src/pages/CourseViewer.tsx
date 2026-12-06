@@ -402,8 +402,8 @@ export function CourseViewer() {
         if (videoDetails.type === 'youtube' || videoDetails.type === 'vimeo') {
           return (
             <div key={block.id} className="space-y-2">
-              {block.title && <h3 className="text-white font-semibold text-lg"><TranslateText language={translationLanguage}>{block.title}</TranslateText></h3>}
-              <div className="aspect-video bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+              {block.title && <h3 className="text-slate-900 font-semibold text-lg"><TranslateText language={translationLanguage}>{block.title}</TranslateText></h3>}
+              <div className="aspect-video bg-black rounded-xl overflow-hidden border border-slate-200 shadow-md">
                 <iframe
                   className="w-full h-full"
                   src={videoDetails.src}
@@ -417,8 +417,8 @@ export function CourseViewer() {
         } else if (videoDetails.src) {
           return (
             <div key={block.id} className="space-y-2">
-              {block.title && <h3 className="text-white font-semibold text-lg"><TranslateText language={translationLanguage}>{block.title}</TranslateText></h3>}
-              <div className="aspect-video bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center">
+              {block.title && <h3 className="text-slate-900 font-semibold text-lg"><TranslateText language={translationLanguage}>{block.title}</TranslateText></h3>}
+              <div className="aspect-video bg-black rounded-xl overflow-hidden border border-slate-200 shadow-md flex items-center justify-center">
                 <video
                   src={videoDetails.src}
                   controls
@@ -434,16 +434,16 @@ export function CourseViewer() {
 
       case 'audio': {
         return (
-          <div key={block.id} className="bg-white/[0.02] border border-white/10 rounded-xl p-4 space-y-3 shadow-xl">
+          <div key={block.id} className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-indigo-500/10 rounded-lg flex items-center justify-center text-indigo-400">
+              <div className="h-10 w-10 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600">
                 <PlayCircle className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="text-white font-semibold text-sm">
+                <h4 className="text-slate-900 font-semibold text-sm">
                   <TranslateText language={translationLanguage}>{block.title || t('viewer.lessonTypes.audioLesson', 'Audio Lesson')}</TranslateText>
                 </h4>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-slate-500">
                   {t('viewer.lessonTypes.audioPlayback', 'Audio Playback')}
                 </p>
               </div>
@@ -463,28 +463,28 @@ export function CourseViewer() {
       case 'pdf': {
         return (
           <div key={block.id} className="space-y-3">
-            <div className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/10 rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl shadow-xs">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400">
+                <div className="h-10 w-10 bg-red-50 rounded-lg flex items-center justify-center text-red-500">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-white font-semibold text-sm">
+                  <h4 className="text-slate-900 font-semibold text-sm">
                     <TranslateText language={translationLanguage}>{block.title || 'Document.pdf'}</TranslateText>
                   </h4>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-slate-500">
                     {t('viewer.lessonTypes.pdfReader', 'PDF Reader')}
                   </p>
                 </div>
               </div>
               {block.uploadUrl && (
-                <Button size="sm" variant="outline" className="border-white/10 text-white hover:bg-white/10" onClick={() => window.open(block.uploadUrl, '_blank')}>
+                <Button size="sm" variant="outline" className="border-slate-200 text-slate-700 hover:bg-slate-50" onClick={() => window.open(block.uploadUrl, '_blank')}>
                   {t('viewer.lessonTypes.openPdf', 'Open PDF')}
                 </Button>
               )}
             </div>
             {block.uploadUrl && (
-              <div className="aspect-[3/4] md:h-[600px] w-full rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-white">
+              <div className="aspect-[3/4] md:h-[600px] w-full rounded-xl overflow-hidden border border-slate-200 shadow-md bg-white">
                 <iframe
                   src={`${block.uploadUrl}#toolbar=0`}
                   className="w-full h-full border-none"
@@ -500,11 +500,11 @@ export function CourseViewer() {
         return (
           <div key={block.id} className="space-y-2">
             {block.title && (
-              <h4 className="text-white font-semibold text-sm">
+              <h4 className="text-slate-900 font-semibold text-sm">
                 <TranslateText language={translationLanguage}>{block.title}</TranslateText>
               </h4>
             )}
-            <div className="rounded-xl overflow-hidden border border-white/10 shadow-xl bg-black/20">
+            <div className="rounded-xl overflow-hidden border border-slate-200 shadow-md bg-slate-100">
               <img src={block.uploadUrl} alt={block.title || "Image block"} className="w-full max-h-[500px] object-contain mx-auto" />
             </div>
           </div>
@@ -513,16 +513,16 @@ export function CourseViewer() {
 
       case 'document': {
         return (
-          <div key={block.id} className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/10 rounded-xl">
+          <div key={block.id} className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl shadow-xs">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400">
+              <div className="h-10 w-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="text-white font-semibold text-sm">
+                <h4 className="text-slate-900 font-semibold text-sm">
                   <TranslateText language={translationLanguage}>{block.title || t('viewer.lessonTypes.attachedDoc', 'Attached Document')}</TranslateText>
                 </h4>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-slate-500">
                   {t('viewer.lessonTypes.docAttachment', 'Word/Excel/Powerpoint Attachment')}
                 </p>
               </div>
@@ -540,11 +540,11 @@ export function CourseViewer() {
         return (
           <div key={block.id} className="space-y-2">
             {block.title && (
-              <h4 className="text-white font-semibold text-sm">
+              <h4 className="text-slate-900 font-semibold text-sm">
                 <TranslateText language={translationLanguage}>{block.title}</TranslateText>
               </h4>
             )}
-            <div className="aspect-video bg-black rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+            <div className="aspect-video bg-black rounded-xl overflow-hidden border border-slate-200 shadow-md">
               <iframe
                 className="w-full h-full"
                 src={block.embedUrl}
@@ -558,11 +558,11 @@ export function CourseViewer() {
 
       case 'checklist': {
         return (
-          <div key={block.id} className="bg-white/[0.02] border border-white/10 rounded-xl p-4 space-y-3 shadow-xl">
-            <h4 className="text-white font-semibold text-sm">
+          <div key={block.id} className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-xs">
+            <h4 className="text-slate-900 font-semibold text-sm">
               <TranslateText language={translationLanguage}>{block.title || t('viewer.lessonTypes.checklistTasks', 'Checklist Tasks')}</TranslateText>
             </h4>
-            <div className="text-gray-300 text-sm whitespace-pre-wrap leading-relaxed">
+            <div className="text-slate-700 text-sm whitespace-pre-wrap leading-relaxed">
               <TranslateText language={translationLanguage}>{block.content}</TranslateText>
             </div>
           </div>
@@ -572,9 +572,9 @@ export function CourseViewer() {
       case 'text':
       default: {
         return (
-          <div key={block.id} className="prose prose-sm dark:prose-invert max-w-none text-gray-300 leading-relaxed">
+          <div key={block.id} className="prose prose-sm max-w-none text-slate-700 leading-relaxed">
             {block.title && (
-              <h3 className="text-white font-bold text-xl mt-6">
+              <h3 className="text-slate-900 font-bold text-xl mt-6">
                 <TranslateText language={translationLanguage}>{block.title}</TranslateText>
               </h3>
             )}
@@ -620,11 +620,11 @@ export function CourseViewer() {
   }
 
   return (
-    <div className="flex h-screen w-full bg-[#0B0F19] overflow-hidden">
+    <div className="flex h-screen w-full bg-slate-50 text-slate-900 overflow-hidden">
       {/* Backdrop for mobile */}
       {isMobile && sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm transition-opacity duration-200"
+          className="fixed inset-0 z-30 bg-black/40 backdrop-blur-xs transition-opacity duration-200"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -633,20 +633,20 @@ export function CourseViewer() {
       <div
         className={`${
           isMobile
-            ? `fixed inset-y-0 left-0 z-40 w-80 bg-[#0E1321] transition-transform duration-200 transform ${
+            ? `fixed inset-y-0 left-0 z-40 w-80 bg-white border-r border-slate-200 shadow-xl transition-transform duration-200 transform ${
                 sidebarOpen ? 'translate-x-0' : '-translate-x-full'
               }`
             : `transition-[width,margin-left] duration-200 ${
-                sidebarOpen ? 'w-80 border-r border-white/10 bg-white/[0.02]' : 'w-0 overflow-hidden'
+                sidebarOpen ? 'w-80 border-r border-slate-200 bg-white' : 'w-0 overflow-hidden'
               }`
         } flex flex-col h-full shrink-0`}
       >
-        <div className="p-4 border-b border-white/10 flex flex-col">
+        <div className="p-4 border-b border-slate-200 flex flex-col bg-white">
           <div className="flex items-center justify-between mb-4">
             <Button
               variant="ghost"
               size="sm"
-              className="-ml-2 text-gray-400 hover:text-white"
+              className="-ml-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
               asChild>
               <Link to="/employee">
                 <ChevronLeft className="mr-1 h-4 w-4" />
@@ -657,31 +657,31 @@ export function CourseViewer() {
               variant="ghost"
               size="icon"
               onClick={() => setSidebarOpen(false)}
-              className="text-gray-400 hover:text-white h-8 w-8"
+              className="text-slate-500 hover:text-slate-900 hover:bg-slate-100 h-8 w-8"
               title={t('viewer.sidebar.collapse', 'Collapse Sidebar')}
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
           </div>
-          <h2 className="font-semibold text-lg text-white leading-tight mb-2 truncate">
+          <h2 className="font-semibold text-lg text-slate-900 leading-tight mb-2 truncate">
             {course.title}
           </h2>
           <div className="flex items-center gap-2 mb-1">
             <Progress
               value={typeof course.progress === 'number' ? course.progress : ((course.progress as any)?.completionPercentage ?? 0)}
-              className="h-2 flex-1 bg-white/10"
+              className="h-2 flex-1 bg-slate-100"
             />
-            <span className="text-xs text-gray-400 font-medium">
+            <span className="text-xs text-slate-500 font-medium">
               {typeof course.progress === 'number' ? course.progress : ((course.progress as any)?.completionPercentage ?? 0)}%
             </span>
           </div>
         </div>
-        <ScrollArea className="flex-1">
+        <ScrollArea className="flex-1 bg-white">
           <div className="p-4 space-y-6">
             {course.modules.map((module, mIdx) => (
               <div key={module.id}>
-                {mIdx > 0 && <Separator className="my-4 bg-white/10" />}
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">
+                {mIdx > 0 && <Separator className="my-4 bg-slate-200" />}
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
                   {module.title}
                 </h3>
                 <div className="space-y-1">
@@ -697,26 +697,26 @@ export function CourseViewer() {
                           if (isMobile) setSidebarOpen(false);
                         }}
                         className={`w-full flex items-start gap-3 p-2.5 rounded-lg transition-all text-left ${
-                          isSelected ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'hover:bg-white/[0.04] text-gray-400 hover:text-white border border-transparent'
+                          isSelected ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium' : 'hover:bg-slate-50 text-slate-600 hover:text-slate-900 border border-transparent'
                         }`}>
                         {isCompleted ? (
-                          <CheckCircle2 className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                         ) : lesson.type === 'Video' ? (
-                          <PlayCircle className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-400' : 'text-gray-500'}`} />
+                          <PlayCircle className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
                         ) : lesson.type === 'Quiz' ? (
-                          <Award className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-400' : 'text-gray-500'}`} />
+                          <Award className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
                         ) : lesson.type === 'PDF' || lesson.type === 'Document' ? (
-                          <FileText className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-400' : 'text-gray-500'}`} />
+                          <FileText className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
                         ) : lesson.type === 'Audio' ? (
-                          <PlayCircle className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-400' : 'text-gray-500'}`} />
+                          <PlayCircle className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
                         ) : (
-                          <FileText className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-400' : 'text-gray-500'}`} />
+                          <FileText className={`h-5 w-5 shrink-0 mt-0.5 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
                         )}
                         <div>
-                          <p className={`text-sm font-medium ${isSelected ? 'text-white font-semibold' : ''}`}>
+                          <p className={`text-sm font-medium ${isSelected ? 'text-indigo-900 font-semibold' : 'text-slate-800'}`}>
                             {lesson.title}
                           </p>
-                          <p className="text-xs text-gray-500 mt-0.5">
+                          <p className="text-xs text-slate-500 mt-0.5">
                             {lesson.type} • {lesson.duration}
                           </p>
                         </div>
@@ -730,11 +730,11 @@ export function CourseViewer() {
         </ScrollArea>
       </div>
 
-      <div className="flex-1 flex flex-col min-w-0 bg-[#0B0F19]">
+      <div className="flex-1 flex flex-col min-w-0 bg-slate-50">
         {pendingDocs.length > 0 && (
-          <div className="bg-amber-500/10 border-b border-amber-500/30 px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-amber-300 text-xs">
+          <div className="bg-amber-50 border-b border-amber-200 px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-amber-800 text-xs">
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
               <span>
                 <strong>{t('viewer.complianceBanner.title', 'Compliance Prerequisite Active:')}</strong>{' '}
                 {t('viewer.complianceBanner.desc', {
@@ -743,7 +743,7 @@ export function CourseViewer() {
                 })}
               </span>
             </div>
-            <Button size="sm" variant="outline" asChild className="border-amber-500/40 text-amber-200 hover:bg-amber-500/20 text-xs h-7 shrink-0">
+            <Button size="sm" variant="outline" asChild className="border-amber-300 text-amber-900 hover:bg-amber-100 text-xs h-7 shrink-0">
               <Link to={`/documents/${pendingDocs[0]._id}/sign`}>
                 {t('viewer.complianceBanner.signBtn', 'Sign Required Document')}
               </Link>
@@ -752,32 +752,32 @@ export function CourseViewer() {
         )}
         {selectedLesson ? (
           <>
-            <header className="h-14 border-b border-white/10 flex items-center justify-between px-4 sm:px-6 bg-white/[0.01]">
+            <header className="h-14 border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 bg-white shadow-2xs">
               <div className="flex items-center gap-2 min-w-0">
                 {!sidebarOpen && (
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => setSidebarOpen(true)}
-                    className="text-gray-400 hover:text-white shrink-0 mr-1"
+                    className="text-slate-600 hover:text-slate-900 shrink-0 mr-1"
                     title={t('viewer.sidebar.show', 'Show Sidebar')}
                   >
                     <Menu className="h-5 w-5" />
                   </Button>
                 )}
-                <h1 className="font-semibold text-white text-sm truncate">
+                <h1 className="font-semibold text-slate-900 text-sm truncate">
                   <TranslateText language={translationLanguage}>{selectedLesson.title}</TranslateText>
                 </h1>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 {/* Real-time Translation Toggle Switcher */}
-                <div className="flex items-center bg-white/[0.04] p-0.5 rounded-lg border border-white/10 mr-2 shadow-inner">
+                <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 mr-2 shadow-2xs">
                   <button
                     onClick={() => setTranslationLanguage('en')}
                     className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all duration-150 ${
                       translationLanguage === 'en'
-                        ? 'bg-indigo-600 text-white shadow'
-                        : 'text-gray-400 hover:text-white'
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     EN
@@ -786,8 +786,8 @@ export function CourseViewer() {
                     onClick={() => setTranslationLanguage('si')}
                     className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all duration-150 ${
                       translationLanguage === 'si'
-                        ? 'bg-indigo-600 text-white shadow'
-                        : 'text-gray-400 hover:text-white'
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     සිංහල (SI)
@@ -796,8 +796,8 @@ export function CourseViewer() {
                     onClick={() => setTranslationLanguage('ta')}
                     className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all duration-150 ${
                       translationLanguage === 'ta'
-                        ? 'bg-indigo-600 text-white shadow'
-                        : 'text-gray-400 hover:text-white'
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     தமிழ் (TA)
@@ -806,8 +806,8 @@ export function CourseViewer() {
                     onClick={() => setTranslationLanguage('fi')}
                     className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all duration-150 ${
                       translationLanguage === 'fi'
-                        ? 'bg-indigo-600 text-white shadow'
-                        : 'text-gray-400 hover:text-white'
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     Suomi (FI)
@@ -835,8 +835,8 @@ export function CourseViewer() {
                   }}
                   className={`h-8 text-xs border font-medium ${
                     isOffline
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 hover:bg-amber-500/30'
-                      : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
+                      ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
+                      : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
                   }`}
                   title={t('viewer.offlineSync.toggleTitle', 'Toggle PWA network offline/online simulation')}
                 >
@@ -848,7 +848,7 @@ export function CourseViewer() {
                   size="sm"
                   onClick={handlePrevious}
                   disabled={selectedIndex <= 0}
-                  className="border-white/10 text-gray-300 hover:bg-white/5 px-2.5 sm:px-3"
+                  className="border-slate-200 text-slate-700 hover:bg-slate-50 px-2.5 sm:px-3"
                 >
                   <ChevronLeft className="sm:mr-2 h-4 w-4" />
                   <span className="hidden sm:inline">{t('viewer.nav.previous', 'Previous')}</span>
@@ -869,19 +869,19 @@ export function CourseViewer() {
                 {selectedLesson.type === 'Quiz' && selectedLesson.quiz ? (
                   <div className="space-y-6">
                     {selectedLesson.quizAttempt && !retryMode ? (
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-8 text-center space-y-6 shadow-xl">
-                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400">
+                      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-8 text-center space-y-6 shadow-md">
+                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                           <Award className="h-7 w-7" />
                         </div>
                         <div className="space-y-2">
-                          <h3 className="text-xl sm:text-2xl font-bold text-white">
+                          <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
                             {selectedLesson.quizAttempt.passed ? (
                               t('viewer.quiz.passedTitle', 'Assessment Passed!')
                             ) : (
                               t('viewer.quiz.resultsTitle', 'Quiz Evaluation Results')
                             )}
                           </h3>
-                          <p className="text-gray-400 text-sm">
+                          <p className="text-slate-600 text-sm">
                             {selectedLesson.quizAttempt.passed ? (
                               t('viewer.quiz.passedDesc', 'Congratulations! You passed the assessment requirements.')
                             ) : (
@@ -890,38 +890,38 @@ export function CourseViewer() {
                           </p>
                         </div>
                         <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm">
-                          <div className="bg-white/[0.03] px-6 py-4 rounded-xl border border-white/5 w-32 shadow-inner">
-                            <span className="block text-xs text-gray-500 font-semibold uppercase tracking-wider">
+                          <div className="bg-slate-50 px-6 py-4 rounded-xl border border-slate-200 w-32 shadow-2xs">
+                            <span className="block text-xs text-slate-500 font-semibold uppercase tracking-wider">
                               {t('viewer.quiz.yourScore', 'Your Score')}
                             </span>
-                            <span className={`text-2xl font-bold block mt-1 ${selectedLesson.quizAttempt.passed ? 'text-emerald-400' : 'text-red-400'}`}>
+                            <span className={`text-2xl font-bold block mt-1 ${selectedLesson.quizAttempt.passed ? 'text-emerald-600' : 'text-red-600'}`}>
                               {selectedLesson.quizAttempt.score}%
                             </span>
                           </div>
-                          <div className="bg-white/[0.03] px-6 py-4 rounded-xl border border-white/5 w-32 shadow-inner">
-                            <span className="block text-xs text-gray-500 font-semibold uppercase tracking-wider">
+                          <div className="bg-slate-50 px-6 py-4 rounded-xl border border-slate-200 w-32 shadow-2xs">
+                            <span className="block text-xs text-slate-500 font-semibold uppercase tracking-wider">
                               {t('viewer.quiz.passingScore', 'Passing Score')}
                             </span>
-                            <span className="text-2xl font-bold text-white block mt-1">
+                            <span className="text-2xl font-bold text-slate-900 block mt-1">
                               {selectedLesson.quiz.passingScore}%
                             </span>
                           </div>
-                          <div className="bg-white/[0.03] px-6 py-4 rounded-xl border border-white/5 w-32 shadow-inner">
-                            <span className="block text-xs text-gray-500 font-semibold uppercase tracking-wider">
+                          <div className="bg-slate-50 px-6 py-4 rounded-xl border border-slate-200 w-32 shadow-2xs">
+                            <span className="block text-xs text-slate-500 font-semibold uppercase tracking-wider">
                               {t('viewer.quiz.attemptNo', 'Attempt No')}
                             </span>
-                            <span className="text-2xl font-bold text-white block mt-1">
+                            <span className="text-2xl font-bold text-slate-900 block mt-1">
                               {selectedLesson.quizAttempt.attemptNumber}
                             </span>
                           </div>
                         </div>
 
                         {selectedLesson.quizAttempt.passed ? (
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
                             <CheckCircle2 className="h-4 w-4" /> {t('viewer.quiz.completedBadge', 'Completed')}
                           </div>
                         ) : (
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-semibold">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-semibold">
                             <AlertCircle className="h-4 w-4" /> {t('viewer.quiz.verificationIncomplete', 'Verification Incomplete')}
                           </div>
                         )}
@@ -931,14 +931,14 @@ export function CourseViewer() {
                             <>
                               <Button
                                 onClick={() => navigate('/employee')}
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto shadow-lg shadow-emerald-600/20"
+                                className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto shadow-md shadow-emerald-600/20"
                               >
                                 {t('viewer.quiz.returnRoadmap', 'Return to Roadmap')}
                               </Button>
                               <Button
                                 variant="outline"
                                 onClick={() => setRetryMode(true)}
-                                className="border-white/20 text-gray-300 hover:bg-white/10 w-full sm:w-auto"
+                                className="border-slate-200 text-slate-700 hover:bg-slate-50 w-full sm:w-auto"
                               >
                                 {t('viewer.quiz.retakeQuiz', 'Retake Quiz')}
                               </Button>
@@ -946,7 +946,7 @@ export function CourseViewer() {
                           ) : (
                             <Button
                               onClick={() => setRetryMode(true)}
-                              className="bg-indigo-600 hover:bg-indigo-700 text-white w-full sm:w-auto shadow-lg shadow-indigo-600/20"
+                              className="bg-indigo-600 hover:bg-indigo-700 text-white w-full sm:w-auto shadow-md shadow-indigo-600/20"
                             >
                               {t('viewer.quiz.retryQuiz', 'Retry Quiz')}
                             </Button>
@@ -955,11 +955,11 @@ export function CourseViewer() {
                       </div>
                     ) : (
                       <div className="space-y-8">
-                        <div className="border-b border-white/10 pb-4">
-                          <h3 className="text-xl font-bold text-white">
+                        <div className="border-b border-slate-200 pb-4">
+                          <h3 className="text-xl font-bold text-slate-900">
                             {t('viewer.quiz.assessmentTitle', 'Lesson Assessment')}
                           </h3>
-                          <p className="text-sm text-gray-400 mt-1">
+                          <p className="text-sm text-slate-600 mt-1">
                             {t('viewer.quiz.assessmentInstructions', {
                               passingScore: selectedLesson.quiz.passingScore,
                               defaultValue: 'Answer the questions below to verify your learning. You need at least {{passingScore}}% to pass.'
@@ -971,16 +971,16 @@ export function CourseViewer() {
                           {selectedLesson.quiz.questions.map((question, qIdx) => {
                             const userAnswers = selectedAnswers[question.id] || [];
                             return (
-                              <div key={question.id} className="rounded-xl border border-white/10 bg-white/[0.02] p-6 space-y-4 shadow-lg">
+                              <div key={question.id} className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
                                 <div className="flex items-start gap-3">
-                                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-indigo-500/10 text-xs font-bold text-indigo-400">
+                                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-600">
                                     {qIdx + 1}
                                   </span>
                                   <div className="space-y-1">
-                                    <h4 className="font-semibold text-white leading-snug">
+                                    <h4 className="font-semibold text-slate-900 leading-snug">
                                       <TranslateText language={translationLanguage}>{question.questionText}</TranslateText>
                                     </h4>
-                                    <p className="text-xs text-gray-500 font-medium">
+                                    <p className="text-xs text-slate-500 font-medium">
                                       {question.type === 'single_choice' && t('viewer.quiz.singleChoice', 'Select single choice option')}
                                       {question.type === 'true_false' && t('viewer.quiz.trueFalse', 'Select True or False')}
                                       {question.type === 'multiple_choice' && t('viewer.quiz.multipleChoice', 'Multiple choices allowed')} • {t('viewer.quiz.points', { points: question.points, defaultValue: '{{points}} points' })}
@@ -998,8 +998,8 @@ export function CourseViewer() {
                                         onClick={() => handleOptionSelect(question.id, option.id, question.type)}
                                         className={`flex items-center justify-between w-full px-4 py-3.5 rounded-lg border text-left text-sm transition-all ${
                                           isSelected
-                                            ? 'border-indigo-500 bg-indigo-500/5 text-indigo-300 shadow-lg shadow-indigo-500/5'
-                                            : 'border-white/10 bg-white/[0.01] hover:border-white/20 text-gray-300'
+                                            ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 shadow-2xs'
+                                            : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'
                                         }`}
                                       >
                                         <span>
@@ -1009,8 +1009,8 @@ export function CourseViewer() {
                                           question.type === 'multiple_choice' ? 'rounded-md' : 'rounded-full'
                                         } ${
                                           isSelected
-                                            ? 'border-indigo-500 bg-indigo-500 text-white'
-                                            : 'border-white/25'
+                                            ? 'border-indigo-600 bg-indigo-600 text-white'
+                                            : 'border-slate-300'
                                         }`}>
                                           {isSelected && (
                                             question.type === 'multiple_choice' ? (
@@ -1029,11 +1029,11 @@ export function CourseViewer() {
                           })}
                         </div>
 
-                        <div className="flex justify-end pt-4 border-t border-white/10">
+                        <div className="flex justify-end pt-4 border-t border-slate-200">
                           <Button
                             onClick={handleSubmitQuiz}
                             disabled={submitQuiz.isPending || Object.keys(selectedAnswers).length < selectedLesson.quiz.questions.length}
-                            className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/20"
+                            className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
                           >
                             {submitQuiz.isPending ? (
                               <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
@@ -1046,12 +1046,12 @@ export function CourseViewer() {
                   </div>
                 ) : (
                   <div className="space-y-8">
-                    <div className="border-b border-white/10 pb-4">
-                      <h2 className="text-white text-2xl font-bold">
+                    <div className="border-b border-slate-200 pb-4">
+                      <h2 className="text-slate-900 text-2xl font-bold">
                         <TranslateText language={translationLanguage}>{selectedLesson.title}</TranslateText>
                       </h2>
                       {selectedLesson.description && (
-                        <p className="text-sm text-gray-400 mt-1">
+                        <p className="text-sm text-slate-600 mt-1">
                           <TranslateText language={translationLanguage}>{selectedLesson.description}</TranslateText>
                         </p>
                       )}
@@ -1062,16 +1062,16 @@ export function CourseViewer() {
                       </div>
                     ) : (selectedLesson.type === 'PDF' || selectedLesson.type === 'Document' || selectedLesson.content?.toLowerCase().includes('.pdf')) ? (
                       <div className="space-y-6">
-                        <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/10 rounded-xl shadow-lg">
+                        <div className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl shadow-xs">
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="h-10 w-10 bg-red-500/10 rounded-lg flex items-center justify-center text-red-400 shrink-0">
+                            <div className="h-10 w-10 bg-red-50 rounded-lg flex items-center justify-center text-red-500 shrink-0">
                               <FileText className="h-5 w-5" />
                             </div>
                             <div className="min-w-0">
-                              <h4 className="text-white font-semibold text-sm truncate">
+                              <h4 className="text-slate-900 font-semibold text-sm truncate">
                                 <TranslateText language={translationLanguage}>{selectedLesson.title || 'Document.pdf'}</TranslateText>
                               </h4>
-                              <p className="text-xs text-gray-400">
+                              <p className="text-xs text-slate-500">
                                 {t('viewer.lessonTypes.pdfViewer', 'PDF Document Viewer')}
                               </p>
                             </div>
@@ -1080,7 +1080,7 @@ export function CourseViewer() {
                             <Button
                               size="sm"
                               variant="outline"
-                              className="border-white/20 text-white hover:bg-white/10 shrink-0"
+                              className="border-slate-200 text-slate-700 hover:bg-slate-50 shrink-0"
                               onClick={() => window.open(selectedLesson.content, '_blank')}
                             >
                               <ExternalLink className="h-4 w-4 mr-2" />
@@ -1089,7 +1089,7 @@ export function CourseViewer() {
                           )}
                         </div>
                         {selectedLesson.content ? (
-                          <div className="w-full h-[650px] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-white">
+                          <div className="w-full h-[650px] rounded-xl overflow-hidden border border-slate-200 shadow-md bg-white">
                             <iframe
                               src={`${selectedLesson.content}#toolbar=1`}
                               className="w-full h-full border-none"
@@ -1097,7 +1097,7 @@ export function CourseViewer() {
                             />
                           </div>
                         ) : (
-                          <div className="p-8 text-center text-gray-400 border border-white/10 rounded-xl bg-white/[0.02]">
+                          <div className="p-8 text-center text-slate-500 border border-slate-200 rounded-xl bg-white">
                             {t('viewer.lessonTypes.noPdf', 'No PDF document attached to this lesson.')}
                           </div>
                         )}
@@ -1105,7 +1105,7 @@ export function CourseViewer() {
                     ) : selectedLesson.type === 'Video' && selectedLesson.content ? (
                       <div className="space-y-4">
                         {selectedLesson.content.includes('youtube.com') || selectedLesson.content.includes('youtu.be') ? (
-                          <div className="aspect-video bg-black rounded-xl overflow-hidden border border-white/10 shadow-xl">
+                          <div className="aspect-video bg-black rounded-xl overflow-hidden border border-slate-200 shadow-md">
                             <iframe
                               className="w-full h-full"
                               src={selectedLesson.content.replace('watch?v=', 'embed/')}
@@ -1118,15 +1118,13 @@ export function CourseViewer() {
                           <video
                             src={selectedLesson.content}
                             controls
-                            className="w-full aspect-video rounded-xl border border-white/10 bg-black shadow-xl"
+                            className="w-full aspect-video rounded-xl border border-slate-200 bg-black shadow-md"
                           />
                         )}
                       </div>
                     ) : (
-                      <div className="prose prose-sm dark:prose-invert max-w-none">
-                        <div className="text-gray-300 leading-relaxed">
-                          <MarkdownPreview content={selectedLesson.content || ''} language={translationLanguage} />
-                        </div>
+                      <div className="prose prose-sm max-w-none text-slate-700 leading-relaxed">
+                        <MarkdownPreview content={selectedLesson.content || ''} language={translationLanguage} />
                       </div>
                     )}
                   </div>
@@ -1134,11 +1132,11 @@ export function CourseViewer() {
 
                 {/* Show mark completed button only for non-quiz lessons */}
                 {selectedLesson.type !== 'Quiz' && (
-                  <div className="flex justify-between items-center pt-4 border-t border-white/10 gap-4">
+                  <div className="flex justify-between items-center pt-4 border-t border-slate-200 gap-4">
                     <div>
                       {hasVideo && !selectedLesson.isCompleted && (
                         <div className="flex items-center gap-2">
-                          <p className={`text-xs ${videoWatchPercent >= 90 ? 'text-emerald-400 font-medium' : 'text-amber-400 italic'}`}>
+                          <p className={`text-xs ${videoWatchPercent >= 90 ? 'text-emerald-600 font-medium' : 'text-amber-600 italic'}`}>
                             {videoWatchPercent >= 90
                               ? t('viewer.video.requirementMet', '✓ 90% video duration watched. You can now complete the lesson.')
                               : t('viewer.video.requirementPending', {
@@ -1151,7 +1149,7 @@ export function CourseViewer() {
                               id="simulate-watch-btn"
                               type="button"
                               onClick={() => setVideoWatchPercent(95)}
-                              className="text-[11px] text-indigo-400 hover:text-indigo-300 underline font-medium cursor-pointer"
+                              className="text-[11px] text-indigo-600 hover:text-indigo-700 underline font-medium cursor-pointer"
                               title={t('viewer.video.simulateWatchTitle', 'Simulate 95% video watched')}
                             >
                               {t('viewer.video.simulateWatch', '(Simulate 95% Watched)')}
@@ -1166,12 +1164,12 @@ export function CourseViewer() {
                       variant={selectedLesson.isCompleted ? 'outline' : 'default'}
                       onClick={toggleCompletion}
                       disabled={updateLessonCompletion.isPending || !isVideoRequirementMet}
-                      className={selectedLesson.isCompleted ? 'border-white/10 text-gray-300 hover:bg-white/5' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}
+                      className={selectedLesson.isCompleted ? 'border-slate-200 text-slate-700 hover:bg-slate-50' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}
                     >
                       {updateLessonCompletion.isPending ? (
                         <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
                       ) : selectedLesson.isCompleted ? (
-                        <CheckCircle2 className="mr-2 h-4 w-4 text-emerald-400" />
+                        <CheckCircle2 className="mr-2 h-4 w-4 text-emerald-600" />
                       ) : null}
                       {selectedLesson.isCompleted ? (
                         t('viewer.completion.completed', 'Completed')
@@ -1185,7 +1183,7 @@ export function CourseViewer() {
             </main>
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-gray-500 text-sm">
+          <div className="flex-1 flex items-center justify-center text-slate-500 text-sm">
             {t('viewer.emptyLesson', 'Select a topic to start learning.')}
           </div>
         )}
@@ -1225,7 +1223,7 @@ function renderFormattedText(text: string, language: 'en' | 'si' | 'ta' | 'fi') 
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-indigo-400 hover:text-indigo-300 underline font-medium break-all"
+          className="text-indigo-600 hover:text-indigo-700 underline font-medium break-all"
         >
           {part}
         </a>
@@ -1237,40 +1235,40 @@ function renderFormattedText(text: string, language: 'en' | 'si' | 'ta' | 'fi') 
 
 function MarkdownPreview({ content, language }: { content: string; language: 'en' | 'si' | 'ta' | 'fi' }) {
   const { t } = useTranslation('journeys');
-  if (!content) return <p className="text-gray-400 italic text-sm">{t('viewer.noContent', 'No content written yet.')}</p>;
+  if (!content) return <p className="text-slate-400 italic text-sm">{t('viewer.noContent', 'No content written yet.')}</p>;
 
   const lines = content.split('\n');
   return (
-    <div className="prose prose-sm max-w-none dark:prose-invert space-y-4">
+    <div className="prose prose-sm max-w-none text-slate-700 space-y-4">
       {lines.map((line, idx) => {
         const trimmed = line.trim();
         if (trimmed.startsWith('# ')) {
-          return <h1 key={idx} className="text-2xl font-bold tracking-tight border-b border-white/10 pb-2 mt-6 text-white">{renderFormattedText(trimmed.slice(2), language)}</h1>;
+          return <h1 key={idx} className="text-2xl font-bold tracking-tight border-b border-slate-200 pb-2 mt-6 text-slate-900">{renderFormattedText(trimmed.slice(2), language)}</h1>;
         }
         if (trimmed.startsWith('## ')) {
-          return <h2 key={idx} className="text-xl font-semibold mt-5 text-white">{renderFormattedText(trimmed.slice(3), language)}</h2>;
+          return <h2 key={idx} className="text-xl font-semibold mt-5 text-slate-900">{renderFormattedText(trimmed.slice(3), language)}</h2>;
         }
         if (trimmed.startsWith('### ')) {
-          return <h3 key={idx} className="text-lg font-semibold mt-4 text-white">{renderFormattedText(trimmed.slice(4), language)}</h3>;
+          return <h3 key={idx} className="text-lg font-semibold mt-4 text-slate-900">{renderFormattedText(trimmed.slice(4), language)}</h3>;
         }
         if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
           return (
-            <ul key={idx} className="list-disc pl-6 space-y-1 text-gray-300">
+            <ul key={idx} className="list-disc pl-6 space-y-1 text-slate-700">
               <li>{renderFormattedText(trimmed.slice(2), language)}</li>
             </ul>
           );
         }
         if (trimmed.startsWith('> ')) {
-          return <blockquote key={idx} className="border-l-4 border-indigo-500 pl-4 italic my-2 bg-white/[0.02] py-1 rounded-r text-gray-400">{renderFormattedText(trimmed.slice(2), language)}</blockquote>;
+          return <blockquote key={idx} className="border-l-4 border-indigo-600 pl-4 italic my-2 bg-slate-50 py-1 rounded-r text-slate-600">{renderFormattedText(trimmed.slice(2), language)}</blockquote>;
         }
         if (trimmed.startsWith('```')) {
           if (trimmed === '```') return null;
-          return <pre key={idx} className="bg-black/40 p-3 rounded-md font-mono text-xs overflow-x-auto border border-white/10 text-indigo-300">{trimmed.replace(/```/g, '')}</pre>;
+          return <pre key={idx} className="bg-slate-100 p-3 rounded-md font-mono text-xs overflow-x-auto border border-slate-200 text-indigo-900">{trimmed.replace(/```/g, '')}</pre>;
         }
         if (!trimmed) {
           return <div key={idx} className="h-2" />;
         }
-        return <p key={idx} className="leading-relaxed text-gray-300">{renderFormattedText(trimmed, language)}</p>;
+        return <p key={idx} className="leading-relaxed text-slate-700">{renderFormattedText(trimmed, language)}</p>;
       })}
     </div>
   );

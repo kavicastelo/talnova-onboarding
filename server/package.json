@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node --max-old-space-size=512 dist/server.js",
     "test": "vitest run",
     "clean:kiosk-test": "tsx src/jobs/clean-kiosk-test-artifacts.ts"
   },

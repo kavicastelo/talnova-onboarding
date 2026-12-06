@@ -87,12 +87,27 @@ export function isEncryptedSecret(value?: string): boolean {
 }
 
 /**
- * Hashes a plaintext password using Argon2id.
+ * Recommended OWASP Argon2id parameters for high-security, low-latency, and predictable RAM footprint.
+ * Default node-argon2 (64MB memoryCost, 3 iterations, 4 threads) causes massive RAM spikes
+ * and thread starvation under concurrent logins, leading to 15s+ API timeouts.
+ *
+ * OWASP Cheatsheet Minimum Recommendation:
+ * - memoryCost: 19456 KB (19 MiB)
+ * - timeCost: 2 iterations
+ * - parallelism: 1 thread
+ */
+export const ARGON2_CONFIG: argon2.Options = {
+  type: argon2.argon2id,
+  memoryCost: 19456, // 19MB per hash (down from 64MB)
+  timeCost: 2,       // 2 iterations
+  parallelism: 1,    // 1 lane per request to prevent thread pool exhaustion
+};
+
+/**
+ * Hashes a plaintext password using tuned Argon2id.
  */
 export async function hashPassword(password: string): Promise<string> {
-  return argon2.hash(password, {
-    type: argon2.argon2id,
-  });
+  return argon2.hash(password, ARGON2_CONFIG);
 }
 
 /**

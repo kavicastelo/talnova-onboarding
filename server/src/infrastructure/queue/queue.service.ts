@@ -193,6 +193,9 @@ export class QueueService {
         job.status = "completed";
         job.updatedAt = new Date();
         this.completedJobs.push(job);
+        if (this.completedJobs.length > 100) {
+          this.completedJobs.shift();
+        }
 
         if (mongoose.connection.readyState === 1 && mongoose.Types.ObjectId.isValid(job.id)) {
           await SystemJob.updateOne(
@@ -236,6 +239,9 @@ export class QueueService {
         } else {
           job.status = "failed";
           this.failedJobs.push(job);
+          if (this.failedJobs.length > 100) {
+            this.failedJobs.shift();
+          }
 
           SystemLogBuffer.record({
             level: "critical",

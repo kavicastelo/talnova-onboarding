@@ -10,9 +10,9 @@ import AppError from "../common/errors/app-error.js";
  * Tiered Rate Limiting Presets
  */
 
-/** Auth Tier: 5 requests per 1 minute (Login, Register, Forgot Password) */
+/** Auth Tier: 20 requests per 1 minute (Login, Register, Forgot Password) */
 export const authRateLimit: RateLimitOptions = {
-  max: 5,
+  max: 20,
   timeWindow: "1 minute",
 };
 
