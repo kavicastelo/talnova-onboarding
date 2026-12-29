@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Lock, Sparkles, X } from 'lucide-react';
+import { trackCtaClick, trackDemoEvent } from '../analytics/behavioralAnalytics';
 
 interface DemoRestrictedModalProps {
   isOpen: boolean;
@@ -12,11 +13,23 @@ export const DemoRestrictedModal: React.FC<DemoRestrictedModalProps> = ({
   onClose,
   featureName = 'Advanced Enterprise Feature',
 }) => {
+  useEffect(() => {
+    if (isOpen) {
+      trackDemoEvent('demo_restricted_feature_viewed', {
+        feature_name: featureName,
+        source_path: typeof window !== 'undefined' ? window.location.pathname : '/demo',
+      });
+    }
+  }, [isOpen, featureName]);
+
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border border-slate-200 text-slate-900 relative">
+      <div
+        data-ba-section="demo-restricted-modal"
+        className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border border-slate-200 text-slate-900 relative"
+      >
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors"
@@ -43,7 +56,10 @@ export const DemoRestrictedModal: React.FC<DemoRestrictedModalProps> = ({
 
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <button
-            onClick={onClose}
+            onClick={() => {
+              trackCtaClick({ cta_id: 'continue_demo', cta_location: 'restricted_modal' });
+              onClose();
+            }}
             className="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2"
           >
             <Sparkles className="w-4 h-4" />

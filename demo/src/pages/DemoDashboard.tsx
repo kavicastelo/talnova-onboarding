@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useDemoAuth } from '../context/DemoAuthContext';
 import {
   CheckCircle2,
@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { getDemoApiBase } from '../utils/apiConfig';
+import { trackActivation, trackFeatureUse } from '../analytics/behavioralAnalytics';
 
 export const DemoDashboard: React.FC = () => {
   const { user, tenant, setRestrictedModalFeature } = useDemoAuth();
@@ -16,6 +17,8 @@ export const DemoDashboard: React.FC = () => {
 
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any>(null);
+  const firstTaskCompletedTrackedRef = useRef(false);
+  const firstDocSignedTrackedRef = useRef(false);
 
   const fetchDashboard = async () => {
     try {
@@ -54,6 +57,14 @@ export const DemoDashboard: React.FC = () => {
       const text = await res.text();
       const resJson = text ? JSON.parse(text) : {};
       if (res.ok) {
+        trackFeatureUse({
+          feature_key: 'checklist_tasks',
+          action: nextStatus === 'completed' ? 'complete' : 'reopen',
+        });
+        if (nextStatus === 'completed' && !firstTaskCompletedTrackedRef.current) {
+          firstTaskCompletedTrackedRef.current = true;
+          trackActivation({ milestone: 'demo_first_task_completed' });
+        }
         toast.success(`Task marked as ${nextStatus}`);
         fetchDashboard();
       } else {
@@ -81,6 +92,11 @@ export const DemoDashboard: React.FC = () => {
       const text = await res.text();
       const resJson = text ? JSON.parse(text) : {};
       if (res.ok) {
+        trackFeatureUse({ feature_key: 'digital_signatures', action: 'sign' });
+        if (!firstDocSignedTrackedRef.current) {
+          firstDocSignedTrackedRef.current = true;
+          trackActivation({ milestone: 'demo_first_document_signed' });
+        }
         toast.success('Document digitally signed in demo sandbox');
         fetchDashboard();
       } else {
@@ -157,7 +173,10 @@ export const DemoDashboard: React.FC = () => {
         {/* Left Column: Tasks Checklist & Digital Documents */}
         <div className="lg:col-span-2 space-y-8">
           {/* Checklist Tasks */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+          <div
+            data-ba-section="demo-checklist-tasks"
+            className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs"
+          >
             <div className="flex items-center justify-between mb-5">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">Checklist Tasks</h2>
@@ -216,7 +235,10 @@ export const DemoDashboard: React.FC = () => {
           </div>
 
           {/* Digital Documents */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+          <div
+            data-ba-section="demo-required-documents"
+            className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs"
+          >
             <div className="flex items-center justify-between mb-5">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">Required Documents</h2>

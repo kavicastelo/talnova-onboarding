@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldAlert, Mail, AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { trackCtaClick } from '../analytics/behavioralAnalytics';
 
 interface DemoBannerProps {
   companyName?: string;
@@ -34,7 +35,10 @@ export const DemoBanner: React.FC<DemoBannerProps> = ({
 
         <div className="flex items-center gap-3">
           <button
-            onClick={() => onTriggerRestricted?.('Production HRIS Integrations')}
+            onClick={() => {
+              trackCtaClick({ cta_id: 'view_restricted_feature', cta_location: 'demo_banner' });
+              onTriggerRestricted?.('Production HRIS Integrations');
+            }}
             className="hidden md:inline-flex items-center gap-1 hover:text-amber-200 transition-colors opacity-80 text-xs"
             title="Demonstration of restricted feature guard"
           >
@@ -44,6 +48,7 @@ export const DemoBanner: React.FC<DemoBannerProps> = ({
 
           <Link
             to="/demo/inbox"
+            onClick={() => trackCtaClick({ cta_id: 'open_demo_inbox', cta_location: 'demo_banner' })}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white transition-all text-xs font-semibold"
           >
             <Mail className="w-3.5 h-3.5 text-amber-300" />

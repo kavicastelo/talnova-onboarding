@@ -1,0 +1,285 @@
+{
+  "format": "behavioral-analytics.project-config",
+  "format_version": 1,
+  "exported_at": "2026-12-28T10:10:00.000Z",
+  "metadata": {
+    "source_project_name": "Talnova Onboard Demo"
+  },
+  "config": {
+    "timezone": "UTC",
+    "settings": {
+      "schema_version": 2,
+      "event_capture": {
+        "page_views": {
+          "enabled": true
+        },
+        "spa_navigation": {
+          "enabled": true
+        },
+        "attribution": {
+          "enabled": true,
+          "allowlisted_utm_parameters": [
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_term",
+            "utm_content"
+          ]
+        },
+        "engagement": {
+          "scroll_depth": {
+            "enabled": true,
+            "thresholds": [
+              25,
+              50,
+              75,
+              90,
+              100
+            ]
+          },
+          "section_visibility": {
+            "enabled": true,
+            "allowed_section_ids": [
+              "demo-login-card",
+              "demo-persona-selector",
+              "demo-invite-redemption",
+              "dashboard-overview",
+              "demo-checklist-tasks",
+              "demo-required-documents",
+              "demo-email-sink",
+              "demo-restricted-modal",
+              "demo-access-denied",
+              "demo-not-found",
+              "journeys-workspace",
+              "ai-course-builder",
+              "tasks-checklist-workspace",
+              "it-hardware-queue",
+              "workflows-rules-workspace",
+              "employee-directory-workspace",
+              "office-floor-map",
+              "buddy-mentorship-workspace",
+              "calendar-integration-workspace",
+              "knowledge-base-workspace",
+              "documents-esign-workspace",
+              "certificates-workspace",
+              "milestones-reviews-workspace",
+              "gamified-leaderboard",
+              "analytics-insights-dashboard",
+              "ai-assistant-workspace",
+              "hr-operations-workspace",
+              "kiosk-fleet-workspace",
+              "settings-integrations-workspace",
+              "super-admin-console"
+            ]
+          }
+        },
+        "explicit_events": {
+          "cta_click": true,
+          "feature_use": true,
+          "form_outcome": true,
+          "signup": true,
+          "activation": true,
+          "conversion": true
+        },
+        "custom_events": [
+          {
+            "name": "demo_persona_selected",
+            "properties": {
+              "persona_role": {
+                "type": "string",
+                "enum": [
+                  "employee",
+                  "admin",
+                  "manager",
+                  "sales_rep",
+                  "custom"
+                ]
+              },
+              "company_tier": {
+                "type": "string",
+                "enum": [
+                  "full_suite",
+                  "standard"
+                ]
+              },
+              "source_location": {
+                "type": "string",
+                "enum": [
+                  "demo_login"
+                ]
+              }
+            }
+          },
+          {
+            "name": "demo_persona_switched",
+            "properties": {
+              "target_role": {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "manager",
+                  "employee"
+                ]
+              },
+              "company_tier": {
+                "type": "string",
+                "enum": [
+                  "full_suite",
+                  "standard"
+                ]
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "succeeded",
+                  "failed"
+                ]
+              }
+            }
+          },
+          {
+            "name": "demo_login_completed",
+            "properties": {
+              "persona_role": {
+                "type": "string",
+                "enum": [
+                  "employee",
+                  "admin",
+                  "manager",
+                  "sales_rep",
+                  "custom"
+                ]
+              },
+              "auth_method": {
+                "type": "string",
+                "enum": [
+                  "preset_persona",
+                  "manual_credentials"
+                ]
+              }
+            }
+          },
+          {
+            "name": "demo_login_failed",
+            "properties": {
+              "error_type": {
+                "type": "string",
+                "enum": [
+                  "auth_failed",
+                  "network_error"
+                ]
+              }
+            }
+          },
+          {
+            "name": "demo_invite_redeemed",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "succeeded",
+                  "expired",
+                  "invalid",
+                  "missing_token"
+                ]
+              }
+            }
+          },
+          {
+            "name": "demo_reset_triggered",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "cancelled",
+                  "succeeded",
+                  "failed"
+                ]
+              }
+            }
+          },
+          {
+            "name": "demo_session_ended",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "user_logout",
+                  "remote_freeze",
+                  "remote_terminate"
+                ]
+              }
+            }
+          },
+          {
+            "name": "demo_restricted_feature_viewed",
+            "properties": {
+              "feature_name": {
+                "type": "string"
+              },
+              "source_path": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "demo_nav_item_clicked",
+            "properties": {
+              "nav_section": {
+                "type": "string",
+                "enum": [
+                  "overview_operations",
+                  "frontline_kiosk",
+                  "people_journeys",
+                  "knowledge_compliance",
+                  "intelligence_management"
+                ]
+              },
+              "feature_key": {
+                "type": "string"
+              },
+              "target_path": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "demo_email_sink_action",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "simulate_notification",
+                  "refresh_inbox",
+                  "preview_email"
+                ]
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "succeeded",
+                  "failed"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "url_sanitization": {
+        "additional_excluded_query_parameters": []
+      },
+      "reporting": {
+        "enabled_dimensions": [
+          "event_name",
+          "page_path",
+          "referrer_host"
+        ]
+      }
+    },
+    "allowed_origins": [
+      "https://demo.talnovaonboard.com",
+      "https://talnovaonboard.com"
+    ]
+  }
+}

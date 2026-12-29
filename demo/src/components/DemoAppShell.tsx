@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDemoAuth } from '../context/DemoAuthContext';
 import { useRole } from '../../../src/context/RoleContext';
@@ -9,6 +9,15 @@ import { useDemoAntiTamper } from '../hooks/useDemoAntiTamper';
 import { useDemoTelemetry } from '../hooks/useDemoTelemetry';
 import { useDemoHeartbeat } from '../hooks/useDemoHeartbeat';
 import { getDemoApiBase } from '../utils/apiConfig';
+import {
+  type DemoNavSection,
+  type DemoTargetRole,
+  resolveDemoSectionId,
+  trackCtaClick,
+  trackDemoEvent,
+  trackFeatureUse,
+} from '../analytics/behavioralAnalytics';
+import { openConsentPreferences } from '../analytics/consentManager';
 import {
   Sidebar,
   SidebarContent,
@@ -112,6 +121,14 @@ const DEMO_PERSONAS = [
   },
 ];
 
+const NAV_SECTION_KEYS: Record<string, DemoNavSection> = {
+  'Overview & Operations': 'overview_operations',
+  'Frontline & Kiosk': 'frontline_kiosk',
+  'People & Journeys': 'people_journeys',
+  'Knowledge & Compliance': 'knowledge_compliance',
+  'Intelligence & Management': 'intelligence_management',
+};
+
 export const DemoAppShell: React.FC = () => {
   const { user, tenant, watermark, logout, login, restrictedModalFeature, setRestrictedModalFeature } = useDemoAuth();
   const { setRole, setRoles } = useRole();
@@ -122,6 +139,17 @@ export const DemoAppShell: React.FC = () => {
   const { isTerminated, terminationReason, command } = useDemoHeartbeat();
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
+  const terminationTrackedRef = useRef(false);
+  const activeSectionId = resolveDemoSectionId(location.pathname);
+
+  useEffect(() => {
+    if (isTerminated && !terminationTrackedRef.current) {
+      terminationTrackedRef.current = true;
+      trackDemoEvent('demo_session_ended', {
+        reason: command === 'FREEZE' ? 'remote_freeze' : 'remote_terminate',
+      });
+    }
+  }, [isTerminated, command]);
 
   const API_BASE = getDemoApiBase();
 
@@ -131,30 +159,53 @@ export const DemoAppShell: React.FC = () => {
     return true;
   };
 
-  const handleNavClick = (_e: React.MouseEvent, item: { title: string; url: string; featureFlag?: string }) => {
+  const handleNavClick = (
+    _e: React.MouseEvent,
+    item: { title: string; url: string; featureFlag?: string },
+    sectionLabel: string
+  ) => {
+    const featureKey =
+      item.featureFlag || item.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
     trackFeature(item.featureFlag || item.title, 'click', 'ALLOWED', 0);
+    trackFeatureUse({ feature_key: featureKey, action: 'navigate' });
+    trackDemoEvent('demo_nav_item_clicked', {
+      nav_section: NAV_SECTION_KEYS[sectionLabel] || 'overview_operations',
+      feature_key: featureKey,
+      target_path: item.url,
+    });
   };
 
   const handleSwitchPersona = async (persona: (typeof DEMO_PERSONAS)[0]) => {
+    const roleStr = (persona.role || '').toLowerCase();
+    const targetRole: DemoTargetRole = roleStr.includes('admin')
+      ? 'admin'
+      : roleStr.includes('manager')
+      ? 'manager'
+      : 'employee';
     try {
       await login(persona.email, 'DemoPass123!');
-      const roleStr = (persona.role || '').toLowerCase();
-      const targetRole = roleStr.includes('admin')
-        ? 'admin'
-        : roleStr.includes('manager')
-        ? 'manager'
-        : 'employee';
       setRole(targetRole);
       setRoles([targetRole]);
+      trackDemoEvent('demo_persona_switched', {
+        target_role: targetRole,
+        company_tier: 'full_suite',
+        outcome: 'succeeded',
+      });
       toast.success(`Switched persona to ${persona.fullName} (${persona.company})`);
       navigate('/demo');
     } catch {
+      trackDemoEvent('demo_persona_switched', {
+        target_role: targetRole,
+        company_tier: 'full_suite',
+        outcome: 'failed',
+      });
       toast.error('Failed to switch persona');
     }
   };
 
   const handleExecuteReset = async () => {
     setIsResetting(true);
+    trackDemoEvent('demo_reset_triggered', { outcome: 'confirmed' });
     try {
       const res = await fetch(`${API_BASE}/super-admin/demo/reset`, {
         method: 'POST',
@@ -162,13 +213,16 @@ export const DemoAppShell: React.FC = () => {
         body: JSON.stringify({ confirmText: 'RESET DEMO' }),
       });
       if (res.ok) {
+        trackDemoEvent('demo_reset_triggered', { outcome: 'succeeded' });
         toast.success('Demo environment restored to baseline');
         setResetDialogOpen(false);
         window.location.reload();
       } else {
+        trackDemoEvent('demo_reset_triggered', { outcome: 'failed' });
         toast.error('Failed to trigger reset');
       }
     } catch {
+      trackDemoEvent('demo_reset_triggered', { outcome: 'failed' });
       toast.error('Network error during reset');
     } finally {
       setIsResetting(false);
@@ -176,6 +230,8 @@ export const DemoAppShell: React.FC = () => {
   };
 
   const handleLogout = async () => {
+    trackCtaClick({ cta_id: 'exit_demo', cta_location: 'demo_topbar' });
+    trackDemoEvent('demo_session_ended', { reason: 'user_logout' });
     await logout();
     toast.success('Signed out of demo session');
     navigate('/demo/login');
@@ -327,7 +383,7 @@ export const DemoAppShell: React.FC = () => {
                                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                             }`}
                           >
-                            <Link to={item.url} onClick={(e) => handleNavClick(e, item)}>
+                            <Link to={item.url} onClick={(e) => handleNavClick(e, item, section.label)}>
                               <div className="flex items-center gap-2.5">
                                 <Icon className="h-4 w-4 shrink-0" />
                                 <span>{item.title}</span>
@@ -406,18 +462,36 @@ export const DemoAppShell: React.FC = () => {
               </DropdownMenu>
 
               {/* Email Sink Quick Link */}
-              <Link to="/demo/inbox">
+              <Link
+                to="/demo/inbox"
+                onClick={() => trackCtaClick({ cta_id: 'open_demo_inbox', cta_location: 'demo_topbar' })}
+              >
                 <Button size="sm" variant="ghost" className="h-7 text-xs text-slate-300 hover:text-white hover:bg-slate-800">
                   <Mail className="w-3.5 h-3.5 mr-1 text-amber-400" />
                   Email Sink
                 </Button>
               </Link>
 
+              {/* Privacy Preferences Button */}
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={openConsentPreferences}
+                className="h-7 text-xs text-slate-300 hover:text-white hover:bg-slate-800"
+                title="Manage analytics & privacy preferences"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 mr-1 text-emerald-400" />
+                Privacy
+              </Button>
+
               {/* Reset Demo Button */}
               <Button
                 size="sm"
                 variant="ghost"
-                onClick={() => setResetDialogOpen(true)}
+                onClick={() => {
+                  trackCtaClick({ cta_id: 'open_reset_dialog', cta_location: 'demo_topbar' });
+                  setResetDialogOpen(true);
+                }}
                 className="h-7 text-xs text-slate-300 hover:text-white hover:bg-slate-800"
               >
                 <RotateCcw className="w-3.5 h-3.5 mr-1" />
@@ -475,7 +549,13 @@ export const DemoAppShell: React.FC = () => {
 
           {/* Page Outlet */}
           <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-slate-50/50 relative">
-            <Outlet />
+            {activeSectionId ? (
+              <div key={activeSectionId} data-ba-section={activeSectionId}>
+                <Outlet />
+              </div>
+            ) : (
+              <Outlet />
+            )}
           </main>
         </div>
 
@@ -497,7 +577,15 @@ export const DemoAppShell: React.FC = () => {
                 This will wipe customized demo tasks, reset documents to unsigned state, clear demo emails, and re-seed the standard baseline. Production data is completely isolated and unaffected.
               </p>
               <div className="flex justify-end gap-2">
-                <Button variant="outline" size="sm" onClick={() => setResetDialogOpen(false)} disabled={isResetting}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    trackDemoEvent('demo_reset_triggered', { outcome: 'cancelled' });
+                    setResetDialogOpen(false);
+                  }}
+                  disabled={isResetting}
+                >
                   Cancel
                 </Button>
                 <Button size="sm" variant="destructive" onClick={handleExecuteReset} disabled={isResetting}>

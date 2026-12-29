@@ -7,6 +7,7 @@ import { LocalizationProvider } from '../../src/context/LocalizationProvider';
 import { RoleProvider } from '../../src/context/RoleContext';
 import { DemoAuthProvider } from './context/DemoAuthContext';
 import { DemoErrorBoundary } from './components/DemoErrorBoundary';
+import { DemoConsentBanner } from './components/DemoConsentBanner';
 import { SuperAdminFilterProvider } from '../../src/context/SuperAdminFilterContext';
 
 // Demo Core Shell & Guards
@@ -105,10 +106,42 @@ export const DemoApp: React.FC = () => {
                   <Route path="/demo/invite" element={<DemoInvitePage />} />
 
                   {/* Standalone Full-Screen Slideshow & Public Certificate Views */}
-                  <Route path="/kb/slideshow" element={<DemoProtectedRoute><KnowledgeBaseSlideshow /></DemoProtectedRoute>} />
-                  <Route path="/demo/kb/slideshow" element={<DemoProtectedRoute><KnowledgeBaseSlideshow /></DemoProtectedRoute>} />
-                  <Route path="/public/certificate/:id" element={<PublicCertificateViewer />} />
-                  <Route path="/demo/public/certificate/:id" element={<PublicCertificateViewer />} />
+                  <Route
+                    path="/kb/slideshow"
+                    element={
+                      <DemoProtectedRoute>
+                        <div data-ba-section="knowledge-base-workspace">
+                          <KnowledgeBaseSlideshow />
+                        </div>
+                      </DemoProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/demo/kb/slideshow"
+                    element={
+                      <DemoProtectedRoute>
+                        <div data-ba-section="knowledge-base-workspace">
+                          <KnowledgeBaseSlideshow />
+                        </div>
+                      </DemoProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/public/certificate/:id"
+                    element={
+                      <div data-ba-section="certificates-workspace">
+                        <PublicCertificateViewer />
+                      </div>
+                    }
+                  />
+                  <Route
+                    path="/demo/public/certificate/:id"
+                    element={
+                      <div data-ba-section="certificates-workspace">
+                        <PublicCertificateViewer />
+                      </div>
+                    }
+                  />
 
                   {/* Subdomain Root Mode (e.g. demo.talnova.io/*) */}
                   <Route
@@ -255,6 +288,7 @@ export const DemoApp: React.FC = () => {
                   </Route>
                 </Routes>
               </SuperAdminFilterProvider>
+              <DemoConsentBanner />
               <Toaster richColors closeButton position="top-right" />
             </BrowserRouter>
           </DemoErrorBoundary>
