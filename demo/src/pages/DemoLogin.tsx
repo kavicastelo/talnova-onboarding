@@ -3,6 +3,23 @@ import { useNavigate } from 'react-router-dom';
 import { useDemoAuth } from '../context/DemoAuthContext';
 import { Shield, ArrowRight, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import {
+  type DemoPersonaRole,
+  trackActivation,
+  trackCtaClick,
+  trackDemoEvent,
+  trackFormOutcome,
+} from '../analytics/behavioralAnalytics';
+import { openConsentPreferences } from '../analytics/consentManager';
+
+function resolvePersonaRole(email: string): DemoPersonaRole {
+  const normalized = email.trim().toLowerCase();
+  if (normalized === 'john.doe@acme-demo.com') return 'employee';
+  if (normalized === 'sarah.connor@acme-demo.com') return 'admin';
+  if (normalized === 'alice.smith@acme-demo.com') return 'manager';
+  if (normalized === 'jim.halpert@globex-demo.com') return 'sales_rep';
+  return 'custom';
+}
 
 export const DemoLogin: React.FC = () => {
   const { login, isLoading } = useDemoAuth();
@@ -11,6 +28,7 @@ export const DemoLogin: React.FC = () => {
   const [email, setEmail] = useState('john.doe@acme-demo.com');
   const [password, setPassword] = useState('DemoPass123!');
   const [error, setError] = useState<string | null>(null);
+  const [usedPreset, setUsedPreset] = useState(true);
 
   const syntheticPersonas = [
     {
@@ -46,11 +64,26 @@ export const DemoLogin: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    const personaRole = resolvePersonaRole(email);
+    const authMethod = usedPreset ? 'preset_persona' : 'manual_credentials';
+    trackCtaClick({ cta_id: 'enter_demo', cta_location: 'demo_login' });
+
     try {
       await login(email, password);
+      trackFormOutcome({ form_id: 'demo_login', outcome: 'completed' });
+      trackActivation({ milestone: 'demo_session_started' });
+      trackDemoEvent('demo_login_completed', {
+        persona_role: personaRole,
+        auth_method: authMethod,
+      });
       toast.success('Authenticated to Demo Environment');
       navigate('/demo');
     } catch (err: any) {
+      const msg = String(err?.message || '');
+      const errorType =
+        /network|fetch|timeout|econn|offline/i.test(msg) ? 'network_error' : 'auth_failed';
+      trackFormOutcome({ form_id: 'demo_login', outcome: 'failed' });
+      trackDemoEvent('demo_login_failed', { error_type: errorType });
       setError(err.message || 'Login failed');
       toast.error(err.message || 'Login failed');
     }
@@ -75,7 +108,10 @@ export const DemoLogin: React.FC = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md z-10">
-        <div className="bg-slate-800/90 backdrop-blur-md py-8 px-6 shadow-2xl rounded-2xl sm:px-10 border border-slate-700/80">
+        <div
+          data-ba-section="demo-login-card"
+          className="bg-slate-800/90 backdrop-blur-md py-8 px-6 shadow-2xl rounded-2xl sm:px-10 border border-slate-700/80"
+        >
           {error && (
             <div className="mb-6 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
@@ -84,7 +120,7 @@ export const DemoLogin: React.FC = () => {
           )}
 
           {/* Quick Persona Selector */}
-          <div className="mb-6">
+          <div data-ba-section="demo-persona-selector" className="mb-6">
             <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
               Select Attributable Persona
             </label>
@@ -96,6 +132,12 @@ export const DemoLogin: React.FC = () => {
                   onClick={() => {
                     setEmail(p.email);
                     setPassword('DemoPass123!');
+                    setUsedPreset(true);
+                    trackDemoEvent('demo_persona_selected', {
+                      persona_role: resolvePersonaRole(p.email),
+                      company_tier: p.badge === 'Full Suite' ? 'full_suite' : 'standard',
+                      source_location: 'demo_login',
+                    });
                   }}
                   className={`text-left p-2.5 rounded-lg border text-xs transition-all ${
                     email === p.email
@@ -118,7 +160,10 @@ export const DemoLogin: React.FC = () => {
               <input
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setUsedPreset(false);
+                }}
                 required
                 className="w-full px-3.5 py-2 rounded-lg bg-slate-900/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500 transition-colors"
                 placeholder="name@demo-company.com"
@@ -132,7 +177,10 @@ export const DemoLogin: React.FC = () => {
               <input
                 type="password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setUsedPreset(false);
+                }}
                 required
                 className="w-full px-3.5 py-2 rounded-lg bg-slate-900/80 border border-slate-700 text-white text-sm focus:outline-hidden focus:border-indigo-500 transition-colors"
                 placeholder="••••••••••••"
@@ -156,10 +204,17 @@ export const DemoLogin: React.FC = () => {
           </form>
 
           {/* Security Notice */}
-          <div className="mt-6 pt-5 border-t border-slate-700/60 text-center">
+          <div className="mt-6 pt-5 border-t border-slate-700/60 text-center space-y-2">
             <p className="text-[11px] text-slate-400 leading-relaxed">
               Attributable identity active. All demo actions are isolated to synthetic storage and recorded for compliance & security review.
             </p>
+            <button
+              type="button"
+              onClick={openConsentPreferences}
+              className="text-[11px] text-indigo-300 hover:text-indigo-200 underline underline-offset-2 transition-colors"
+            >
+              Analytics &amp; Privacy Preferences
+            </button>
           </div>
         </div>
       </div>

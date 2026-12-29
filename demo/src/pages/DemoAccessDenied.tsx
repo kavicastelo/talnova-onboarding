@@ -61,7 +61,10 @@ export const DemoAccessDenied: React.FC<DemoAccessDeniedProps> = ({
 
   if (isBotDetected) {
     return (
-      <div className="min-h-[75vh] flex flex-col items-center justify-center p-6 text-center max-w-xl mx-auto">
+      <div
+        data-ba-section="demo-access-denied"
+        className="min-h-[75vh] flex flex-col items-center justify-center p-6 text-center max-w-xl mx-auto"
+      >
         <div className="relative mb-6">
           <div className="h-20 w-20 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 shadow-lg shadow-amber-500/5">
             <Bot className="h-10 w-10 animate-bounce" />
@@ -100,7 +103,10 @@ export const DemoAccessDenied: React.FC<DemoAccessDeniedProps> = ({
   }
 
   return (
-    <div className="min-h-[75vh] flex flex-col items-center justify-center p-6 text-center max-w-2xl mx-auto">
+    <div
+      data-ba-section="demo-access-denied"
+      className="min-h-[75vh] flex flex-col items-center justify-center p-6 text-center max-w-2xl mx-auto"
+    >
       {/* Shield Icon */}
       <div className="relative mb-6">
         <div className="h-20 w-20 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 shadow-lg shadow-rose-500/5">

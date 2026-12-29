@@ -7,6 +7,28 @@
     <meta name="theme-color" content="#4f46e5" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content="Talnova Interactive Enterprise Onboarding Demo" />
+
+    <!-- Security Metadata Directives -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.analytics.talnova.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://api.analytics.talnova.io http://localhost:8080 ws://localhost:8080 https: wss:; object-src 'none'; base-uri 'self';"
+    />
+
+    <!-- First-Party Behavioral Analytics SDK v0.1.0 (inactive until explicit consent is granted) -->
+    <script
+      async
+      src="https://cdn.analytics.talnova.io/cdn/v0.1.0/analytics.min.js"
+      data-project-key="pk_d38f9b450c185506b2bb8b4f9b64eda4143e67928791b07b"
+      data-endpoint="https://api.analytics.talnova.io/collect/v1/events"
+      data-schema-version="2"
+      data-spa-navigation="true"
+      data-attribution="true"
+      data-scroll-depth="true"
+      data-section-visibility="true"
+    ></script>
+
     <title>Talnova Enterprise Demo</title>
   </head>
   <body>

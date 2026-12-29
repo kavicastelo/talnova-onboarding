@@ -3,6 +3,7 @@ import { ShieldCheck, Send, RefreshCw, Clock, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import DOMPurify from 'dompurify';
 import { getDemoApiBase } from '../utils/apiConfig';
+import { trackDemoEvent, trackFeatureUse } from '../analytics/behavioralAnalytics';
 
 function getPurifyInstance(): any {
   if (typeof (DOMPurify as any)?.sanitize === 'function') {
@@ -86,10 +87,26 @@ export const DemoInbox: React.FC = () => {
         }),
       });
       if (res.ok) {
+        trackFeatureUse({ feature_key: 'email_sink', action: 'simulate' });
+        trackDemoEvent('demo_email_sink_action', {
+          action: 'simulate_notification',
+          outcome: 'succeeded',
+        });
         toast.success('Simulated email safely captured in Demo Sink');
         await fetchEmails();
+      } else {
+        trackFeatureUse({ feature_key: 'email_sink', action: 'simulate' });
+        trackDemoEvent('demo_email_sink_action', {
+          action: 'simulate_notification',
+          outcome: 'failed',
+        });
       }
     } catch {
+      trackFeatureUse({ feature_key: 'email_sink', action: 'simulate' });
+      trackDemoEvent('demo_email_sink_action', {
+        action: 'simulate_notification',
+        outcome: 'failed',
+      });
       toast.error('Simulation failed');
     } finally {
       setSimulating(false);
@@ -97,7 +114,7 @@ export const DemoInbox: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div data-ba-section="demo-email-sink" className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold mb-2">
@@ -114,7 +131,14 @@ export const DemoInbox: React.FC = () => {
 
         <div className="flex items-center gap-2.5">
           <button
-            onClick={fetchEmails}
+            onClick={() => {
+              trackFeatureUse({ feature_key: 'email_sink', action: 'refresh' });
+              trackDemoEvent('demo_email_sink_action', {
+                action: 'refresh_inbox',
+                outcome: 'succeeded',
+              });
+              fetchEmails();
+            }}
             className="p-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-600 transition-colors"
             title="Refresh inbox"
           >
@@ -148,7 +172,14 @@ export const DemoInbox: React.FC = () => {
               return (
                 <button
                   key={m._id}
-                  onClick={() => setSelectedEmail(m)}
+                  onClick={() => {
+                    setSelectedEmail(m);
+                    trackFeatureUse({ feature_key: 'email_sink', action: 'preview' });
+                    trackDemoEvent('demo_email_sink_action', {
+                      action: 'preview_email',
+                      outcome: 'succeeded',
+                    });
+                  }}
                   className={`w-full text-left p-4 transition-colors block ${
                     isSelected ? 'bg-indigo-50/70 border-l-4 border-indigo-600' : 'hover:bg-slate-50'
                   }`}

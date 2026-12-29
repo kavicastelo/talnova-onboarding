@@ -10,7 +10,10 @@ export const DemoNotFound: React.FC = () => {
   const { user } = useDemoAuth();
 
   return (
-    <div className="min-h-[75vh] flex flex-col items-center justify-center p-6 text-center max-w-2xl mx-auto">
+    <div
+      data-ba-section="demo-not-found"
+      className="min-h-[75vh] flex flex-col items-center justify-center p-6 text-center max-w-2xl mx-auto"
+    >
       {/* Icon Badge */}
       <div className="relative mb-6">
         <div className="h-20 w-20 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 shadow-lg shadow-amber-500/5">
