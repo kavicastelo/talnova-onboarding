@@ -1,4 +1,5 @@
 import { initAntiTamperShield } from "./security/antiTamperShield";
+import { initAppAnalytics } from "./analytics/behavioralAnalytics";
 import "./index.css";
 import "./i18n";
 import ReactDOM from "react-dom/client";
@@ -9,6 +10,9 @@ import { registerServiceWorker } from "./serviceWorkerRegistration";
 
 // Initialize enterprise anti-tamper, domain lock & DevTools shield
 initAntiTamperShield();
+
+// Initialize agreement-based first-party behavioral analytics (no cookie banner; respects DNT/GPC and /demo isolation)
+initAppAnalytics();
 
 registerServiceWorker();
 

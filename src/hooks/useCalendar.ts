@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import calendarService, { MeetingEvent } from '../services/calendar.service';
+import { trackAppEvent, trackAppFeatureUse } from '../analytics/behavioralAnalytics';
 
 export function useCalendarConnection() {
   return useQuery({
@@ -33,7 +34,13 @@ export function useConnectCalendar() {
   return useMutation({
     mutationFn: ({ provider, timezone }: { provider: 'google' | 'outlook' | 'ical'; timezone?: string }) =>
       calendarService.connectProvider(provider, timezone),
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'calendar_integration', action: 'connect' });
+      trackAppEvent('calendar_meeting_event', {
+        action: 'calendar_connected',
+        provider: variables.provider,
+        category: null,
+      });
       queryClient.invalidateQueries({ queryKey: ['calendarConnection'] });
     },
   });
@@ -51,7 +58,13 @@ export function useCreateMeetingEvent() {
       endTime: string;
       locationUrl?: string;
     }) => calendarService.createMeetingEvent(data),
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'calendar_integration', action: 'create_meeting' });
+      trackAppEvent('calendar_meeting_event', {
+        action: 'meeting_created',
+        provider: null,
+        category: variables.category ?? null,
+      });
       queryClient.invalidateQueries({ queryKey: ['meetingEvents'] });
     },
   });
@@ -63,6 +76,12 @@ export function useUpdateMeetingEvent() {
     mutationFn: ({ id, data }: { id: string; data: Partial<MeetingEvent> }) =>
       calendarService.updateMeetingEvent(id, data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'calendar_integration', action: 'update_meeting' });
+      trackAppEvent('calendar_meeting_event', {
+        action: 'meeting_updated',
+        provider: null,
+        category: null,
+      });
       queryClient.invalidateQueries({ queryKey: ['meetingEvents'] });
     },
   });
@@ -74,6 +93,12 @@ export function usePatchMeetingEvent() {
     mutationFn: ({ id, data }: { id: string; data: Partial<MeetingEvent> }) =>
       calendarService.patchMeetingEvent(id, data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'calendar_integration', action: 'update_meeting' });
+      trackAppEvent('calendar_meeting_event', {
+        action: 'meeting_updated',
+        provider: null,
+        category: null,
+      });
       queryClient.invalidateQueries({ queryKey: ['meetingEvents'] });
     },
   });
@@ -84,6 +109,12 @@ export function useCancelMeetingEvent() {
   return useMutation({
     mutationFn: (id: string) => calendarService.cancelMeetingEvent(id),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'calendar_integration', action: 'cancel_meeting' });
+      trackAppEvent('calendar_meeting_event', {
+        action: 'meeting_cancelled',
+        provider: null,
+        category: null,
+      });
       queryClient.invalidateQueries({ queryKey: ['meetingEvents'] });
     },
   });
@@ -100,6 +131,12 @@ export function useScheduleMilestoneReview() {
       data?: { targetDate?: string; startTime?: string; durationMinutes?: number; locationUrl?: string };
     }) => calendarService.scheduleMilestoneReview(milestoneId, data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'calendar_integration', action: 'schedule_milestone_review' });
+      trackAppEvent('calendar_meeting_event', {
+        action: 'milestone_review_scheduled',
+        provider: null,
+        category: 'manager_1on1',
+      });
       queryClient.invalidateQueries({ queryKey: ['meetingEvents'] });
       queryClient.invalidateQueries({ queryKey: ['milestones'] });
       queryClient.invalidateQueries({ queryKey: ['employeeMilestones'] });

@@ -11,6 +11,13 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { getErrorMessage, clearAccessToken } from '../api/client';
 import { secureStorage } from '../utils/secureStorage';
+import {
+  normalizeAppRole,
+  trackAppActivation,
+  trackAppCtaClick,
+  trackAppEvent,
+  trackAppFormOutcome,
+} from '../analytics/behavioralAnalytics';
 
 export function Login() {
   const navigate = useNavigate();
@@ -58,6 +65,11 @@ export function Login() {
         const result = await ssoService.discoverDomain(trimmed);
         if (result && (result.ssoEnabled || result.enabled)) {
           setSsoDiscovery(result);
+          trackAppEvent('auth_session_event', {
+            action: 'sso_domain_discovered',
+            role: null,
+            provider: result.provider || 'enterprise',
+          });
         } else {
           setSsoDiscovery(null);
         }
@@ -78,6 +90,13 @@ export function Login() {
     }
     setSsoInitiating(true);
     try {
+      const provider = ssoDiscovery?.provider || 'enterprise';
+      trackAppCtaClick({ cta_id: 'sso_sign_in', cta_location: 'login_card' });
+      trackAppEvent('auth_session_event', {
+        action: 'sso_initiated',
+        role: null,
+        provider,
+      });
       const init = await ssoService.initiateSSO(email);
       const providerName = (ssoDiscovery?.provider || 'Enterprise').toUpperCase();
       toast.success(t('login.ssoRedirecting', { provider: providerName }));
@@ -153,6 +172,7 @@ export function Login() {
     }
 
     setLoading(true);
+    trackAppCtaClick({ cta_id: 'sign_in', cta_location: 'login_card' });
     try {
       clearAccessToken();
       secureStorage.removeToken();
@@ -160,6 +180,14 @@ export function Login() {
       localStorage.removeItem('user_features');
       localStorage.removeItem('talnova_last_activity');
       const loginData = await authService.login(email, password);
+
+      trackAppFormOutcome({ form_id: 'app_login', outcome: 'completed' });
+      trackAppEvent('auth_session_event', {
+        action: 'login_succeeded',
+        role: normalizeAppRole(loginData.user?.role),
+        provider: 'local',
+      });
+      trackAppActivation({ milestone: 'login_completed' });
 
       // Check if user is required to change password on first login
       if (loginData.user?.mustChangePassword) {
@@ -170,6 +198,12 @@ export function Login() {
 
       completeLoginTransition(loginData);
     } catch (err: any) {
+      trackAppFormOutcome({ form_id: 'app_login', outcome: 'failed' });
+      trackAppEvent('auth_session_event', {
+        action: 'login_failed',
+        role: null,
+        provider: 'local',
+      });
       toast.error(getErrorMessage(err));
     } finally {
       setLoading(false);
@@ -205,6 +239,13 @@ export function Login() {
         newPassword
       });
 
+      trackAppFormOutcome({ form_id: 'app_first_login_password_change', outcome: 'completed' });
+      trackAppEvent('auth_session_event', {
+        action: 'first_login_password_changed',
+        role: normalizeAppRole(pendingLoginData?.user?.role),
+        provider: 'local',
+      });
+
       toast.success(t('resetPassword.toastSuccess', 'Password updated successfully! Welcome aboard.'));
 
       const updatedLoginData = {
@@ -220,6 +261,7 @@ export function Login() {
       setPendingLoginData(null);
       completeLoginTransition(toComplete);
     } catch (err: any) {
+      trackAppFormOutcome({ form_id: 'app_first_login_password_change', outcome: 'failed' });
       toast.error(getErrorMessage(err) || 'Failed to update password');
     } finally {
       setIsChangingPassword(false);
@@ -240,7 +282,10 @@ export function Login() {
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.08),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.05),transparent_40%)]" />
 
-      <div className="relative w-full max-w-md space-y-8 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-200/60">
+      <div
+        data-ba-section="login-card"
+        className="relative w-full max-w-md space-y-8 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-200/60"
+      >
         <div className="flex flex-col items-center justify-center text-center">
           <div className="relative mb-3 flex items-center justify-center">
             <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 opacity-20 blur-xl pointer-events-none" />

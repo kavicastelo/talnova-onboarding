@@ -21,8 +21,21 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' http://localhost:8080 ws://localhost:8080 https: wss:; object-src 'none'; base-uri 'self';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.analytics.talnova.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://api.analytics.talnova.io http://localhost:8080 ws://localhost:8080 https: wss:; object-src 'none'; base-uri 'self';"
     />
+
+    <!-- First-Party Behavioral Analytics SDK v0.1.0 (agreement-based init; respects DNT/GPC and opt-out) -->
+    <script
+      async
+      src="https://cdn.analytics.talnova.io/cdn/v0.1.0/analytics.min.js"
+      data-project-key="pk_d6f607028832b42129015d8416d619f855f0f1c4af21067a"
+      data-endpoint="https://api.analytics.talnova.io/collect/v1/events"
+      data-schema-version="2"
+      data-spa-navigation="true"
+      data-attribution="true"
+      data-scroll-depth="true"
+      data-section-visibility="true"
+    ></script>
 
     <!-- Client-Side Frame-Busting Script (Defense-in-depth Clickjacking & Iframe Sandboxing Protection) -->
     <script>

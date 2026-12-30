@@ -1,0 +1,589 @@
+{
+  "format": "behavioral-analytics.project-config",
+  "format_version": 1,
+  "exported_at": "2026-12-30T09:35:00.000Z",
+  "metadata": {
+    "source_project_name": "Talnova Onboard App"
+  },
+  "config": {
+    "timezone": "UTC",
+    "settings": {
+      "schema_version": 2,
+      "event_capture": {
+        "page_views": {
+          "enabled": true
+        },
+        "spa_navigation": {
+          "enabled": true
+        },
+        "attribution": {
+          "enabled": true,
+          "allowlisted_utm_parameters": [
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_term",
+            "utm_content"
+          ]
+        },
+        "engagement": {
+          "scroll_depth": {
+            "enabled": true,
+            "thresholds": [
+              25,
+              50,
+              75,
+              90,
+              100
+            ]
+          },
+          "section_visibility": {
+            "enabled": true,
+            "allowed_section_ids": [
+              "login-card",
+              "register-workspace-card",
+              "accept-invite-card",
+              "forgot-password-card",
+              "reset-password-card",
+              "public-certificate-viewer",
+              "course-player-workspace",
+              "kiosk-player-workspace",
+              "kiosk-pairing-screen",
+              "kiosk-terminal-workspace",
+              "dashboard-overview",
+              "employee-onboarding-roadmap",
+              "manager-team-operations",
+              "journeys-workspace",
+              "ai-course-builder",
+              "tasks-checklist-workspace",
+              "it-hardware-queue",
+              "workflows-rules-workspace",
+              "employee-directory-workspace",
+              "office-floor-map",
+              "buddy-mentorship-workspace",
+              "calendar-integration-workspace",
+              "knowledge-base-workspace",
+              "documents-esign-workspace",
+              "certificates-workspace",
+              "milestones-reviews-workspace",
+              "gamified-leaderboard",
+              "analytics-insights-dashboard",
+              "ai-assistant-workspace",
+              "hr-operations-workspace",
+              "hr-exceptions-workbench",
+              "kiosk-fleet-workspace",
+              "workspace-settings-panel",
+              "sso-identity-settings",
+              "hris-integrations-workspace",
+              "super-admin-console",
+              "super-admin-finance-console",
+              "super-admin-sales-console",
+              "super-admin-observability-console"
+            ]
+          }
+        },
+        "explicit_events": {
+          "cta_click": true,
+          "feature_use": true,
+          "form_outcome": true,
+          "signup": true,
+          "activation": true,
+          "conversion": true
+        },
+        "custom_events": [
+          {
+            "name": "auth_session_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "login_succeeded",
+                  "login_failed",
+                  "sso_domain_discovered",
+                  "sso_initiated",
+                  "first_login_password_changed",
+                  "forgot_password_requested",
+                  "password_reset_completed",
+                  "password_reset_failed",
+                  "session_timeout_warning",
+                  "session_extended",
+                  "logout"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "super_admin",
+                  "owner",
+                  "admin",
+                  "hr_admin",
+                  "it_admin",
+                  "manager",
+                  "employee",
+                  "guest"
+                ],
+                "nullable": true
+              },
+              "provider": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "workspace_onboarding_signup",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "invite_verified",
+                  "invite_invalid",
+                  "invite_accepted",
+                  "invite_accept_failed",
+                  "step_advanced",
+                  "workspace_created",
+                  "workspace_creation_failed"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "super_admin",
+                  "owner",
+                  "admin",
+                  "hr_admin",
+                  "it_admin",
+                  "manager",
+                  "employee",
+                  "guest"
+                ],
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "workspace_navigation_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "sidebar_nav_clicked",
+                  "role_view_switched",
+                  "command_palette_opened",
+                  "command_palette_selected",
+                  "mobile_apps_modal_opened",
+                  "language_switched",
+                  "notification_clicked",
+                  "notifications_marked_all_read"
+                ]
+              },
+              "target_role": {
+                "type": "string",
+                "enum": [
+                  "super_admin",
+                  "owner",
+                  "admin",
+                  "hr_admin",
+                  "it_admin",
+                  "manager",
+                  "employee",
+                  "guest"
+                ],
+                "nullable": true
+              },
+              "locale": {
+                "type": "string",
+                "nullable": true
+              },
+              "target_section": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "journey_lifecycle_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "journey_created",
+                  "journey_updated",
+                  "journey_deleted",
+                  "journey_duplicated",
+                  "journey_assigned",
+                  "journey_bulk_assigned",
+                  "journey_smart_assigned",
+                  "certificate_issued"
+                ]
+              },
+              "count": {
+                "type": "number",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "course_learning_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "lesson_completed",
+                  "lesson_reopened",
+                  "quiz_submitted"
+                ]
+              },
+              "passed": {
+                "type": "boolean",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "task_workflow_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "task_created",
+                  "task_status_updated",
+                  "task_comment_added",
+                  "task_deleted",
+                  "hardware_receipt_confirmed"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "document_signature_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "template_created",
+                  "template_updated",
+                  "document_assigned",
+                  "document_signed"
+                ]
+              },
+              "signature_mode": {
+                "type": "string",
+                "enum": [
+                  "draw",
+                  "type"
+                ],
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "employee_directory_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "employee_created",
+                  "employee_updated",
+                  "employee_deleted",
+                  "employees_imported",
+                  "profile_updated",
+                  "password_changed"
+                ]
+              },
+              "record_count": {
+                "type": "number",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "ai_assistant_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "message_sent",
+                  "feedback_submitted"
+                ]
+              },
+              "rating": {
+                "type": "string",
+                "enum": [
+                  "up",
+                  "down"
+                ],
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "ai_course_builder_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "draft_generated",
+                  "module_regenerated",
+                  "saved_to_lms",
+                  "draft_published",
+                  "draft_deleted"
+                ]
+              },
+              "module_count": {
+                "type": "number",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "workflow_automation_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "rule_created",
+                  "rule_updated",
+                  "rule_toggled",
+                  "rule_deleted",
+                  "test_run_triggered"
+                ]
+              },
+              "enabled": {
+                "type": "boolean",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "knowledge_base_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "article_created",
+                  "article_updated",
+                  "article_deleted",
+                  "article_published",
+                  "article_archived",
+                  "quick_link_created",
+                  "quick_link_deleted"
+                ]
+              }
+            }
+          },
+          {
+            "name": "milestone_review_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "template_created",
+                  "template_updated",
+                  "template_deleted",
+                  "milestone_assigned",
+                  "self_checkin_submitted",
+                  "manager_review_submitted"
+                ]
+              }
+            }
+          },
+          {
+            "name": "buddy_program_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "buddy_registered",
+                  "buddy_assigned",
+                  "checklist_updated",
+                  "checkin_logged"
+                ]
+              },
+              "sentiment": {
+                "type": "string",
+                "enum": [
+                  "positive",
+                  "neutral",
+                  "challenged"
+                ],
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "calendar_meeting_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "calendar_connected",
+                  "meeting_created",
+                  "meeting_updated",
+                  "meeting_cancelled",
+                  "milestone_review_scheduled"
+                ]
+              },
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "google",
+                  "outlook",
+                  "ical"
+                ],
+                "nullable": true
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "manager_1on1",
+                  "buddy_coffee",
+                  "orientation",
+                  "training",
+                  "custom"
+                ],
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "hr_operations_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "lifecycle_state_updated",
+                  "handover_completed",
+                  "bulk_action_executed",
+                  "exception_resolved"
+                ]
+              },
+              "lifecycle_state": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "paused",
+                  "completed",
+                  "archived"
+                ],
+                "nullable": true
+              },
+              "bulk_action": {
+                "type": "string",
+                "enum": [
+                  "assign_journey",
+                  "request_document",
+                  "send_reminder"
+                ],
+                "nullable": true
+              },
+              "record_count": {
+                "type": "number",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "workspace_settings_integration_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "settings_updated",
+                  "department_created",
+                  "department_deleted",
+                  "sso_config_saved",
+                  "integration_created",
+                  "integration_connected",
+                  "integration_synced",
+                  "integration_tested",
+                  "integration_disconnected",
+                  "webhook_secret_rotated",
+                  "dlq_event_retried"
+                ]
+              },
+              "provider": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "super_admin_governance_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "org_created",
+                  "org_updated",
+                  "org_status_toggled",
+                  "org_deleted",
+                  "org_restored",
+                  "feature_flag_updated",
+                  "package_updated",
+                  "invoice_updated",
+                  "platform_settings_updated",
+                  "session_terminated",
+                  "alert_updated",
+                  "report_generated",
+                  "governance_action"
+                ]
+              },
+              "target_status": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          {
+            "name": "pwa_offline_event",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "install_accepted",
+                  "install_dismissed",
+                  "connection_offline",
+                  "connection_online",
+                  "offline_queue_synced"
+                ]
+              },
+              "synced_count": {
+                "type": "number",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "url_sanitization": {
+        "additional_excluded_query_parameters": [
+          "token",
+          "inviteToken",
+          "resetToken",
+          "code",
+          "email",
+          "sessionToken",
+          "access_token",
+          "refresh_token",
+          "state"
+        ]
+      },
+      "reporting": {
+        "enabled_dimensions": [
+          "event_name",
+          "page_path",
+          "referrer_host"
+        ]
+      }
+    },
+    "allowed_origins": [
+      "https://talnovaonboard.com",
+      "https://app.talnovaonboard.com"
+    ]
+  }
+}

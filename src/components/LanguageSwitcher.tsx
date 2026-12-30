@@ -16,6 +16,7 @@ import {
   SUPPORTED_LOCALES,
   type SupportedLocale,
 } from '../i18n/localization.config';
+import { trackAppEvent, trackAppFeatureUse } from '../analytics/behavioralAnalytics';
 
 interface LanguageSwitcherProps {
   /** Visual variant — 'icon' shows only the globe, 'full' shows locale label too */
@@ -60,7 +61,16 @@ export function LanguageSwitcher({ variant = 'icon' }: LanguageSwitcherProps) {
         {SUPPORTED_LOCALES.map((code) => (
           <DropdownMenuItem
             key={code}
-            onSelect={() => setLanguage(code as SupportedLocale)}
+            onSelect={() => {
+              trackAppFeatureUse({ feature_key: 'localization', action: 'switch_language' });
+              trackAppEvent('workspace_navigation_event', {
+                action: 'language_switched',
+                target_role: null,
+                locale: String(code).toLowerCase(),
+                target_section: null,
+              });
+              setLanguage(code as SupportedLocale);
+            }}
             className={`flex items-center justify-between ${language === code ? 'font-semibold text-primary' : ''}`}
           >
             <span>{LOCALE_DISPLAY_NAMES[code as SupportedLocale]}</span>

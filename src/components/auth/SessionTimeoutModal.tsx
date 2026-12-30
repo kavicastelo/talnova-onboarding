@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { trackAppEvent } from '../../analytics/behavioralAnalytics';
 import {
   Dialog,
   DialogContent,
@@ -25,6 +27,17 @@ export function SessionTimeoutModal({
   onLogout,
 }: SessionTimeoutModalProps) {
   const { t } = useTranslation('auth');
+
+  useEffect(() => {
+    if (open) {
+      trackAppEvent('auth_session_event', {
+        action: 'session_timeout_warning',
+        role: null,
+        provider: null,
+      });
+    }
+  }, [open]);
+
   // Format MM:SS
   const mins = Math.floor(secondsRemaining / 60);
   const secs = secondsRemaining % 60;
@@ -85,7 +98,14 @@ export function SessionTimeoutModal({
           <Button
             type="button"
             size="sm"
-            onClick={onStayLoggedIn}
+            onClick={() => {
+              trackAppEvent('auth_session_event', {
+                action: 'session_extended',
+                role: null,
+                provider: null,
+              });
+              onStayLoggedIn();
+            }}
             className="w-full sm:w-auto text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm"
           >
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" />

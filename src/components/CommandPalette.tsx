@@ -57,6 +57,11 @@ import {
 import { useJourneys } from '../hooks/useJourneys';
 import { useEmployees } from '../hooks/useEmployees';
 import { superAdminService } from '../services/superAdmin.service';
+import {
+  resolveAppSectionId,
+  trackAppEvent,
+  trackAppFeatureUse,
+} from '../analytics/behavioralAnalytics';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -522,6 +527,13 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const employees = Array.isArray(employeesRes) ? employeesRes : (employeesRes?.employees || []);
 
   const go = (url: string) => {
+    trackAppFeatureUse({ feature_key: 'command_palette', action: 'select' });
+    trackAppEvent('workspace_navigation_event', {
+      action: 'command_palette_selected',
+      target_role: null,
+      locale: null,
+      target_section: resolveAppSectionId(url) || null,
+    });
     setSearchQuery('');
     onOpenChange(false);
     navigate(url);
