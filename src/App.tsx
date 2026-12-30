@@ -131,9 +131,9 @@ export function App() {
             <Route path="/accept-invite" element={<Register />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/kb/slideshow" element={<KnowledgeBaseSlideshow />} />
-            <Route path="/public/certificate/:id" element={<PublicCertificateViewer />} />
-            <Route path="/verify/cert/:id" element={<PublicCertificateViewer />} />
+            <Route path="/kb/slideshow" element={<div data-ba-section="knowledge-base-workspace"><KnowledgeBaseSlideshow /></div>} />
+            <Route path="/public/certificate/:id" element={<div data-ba-section="public-certificate-viewer"><PublicCertificateViewer /></div>} />
+            <Route path="/verify/cert/:id" element={<div data-ba-section="public-certificate-viewer"><PublicCertificateViewer /></div>} />
             <Route path="/demo/login" element={<DemoErrorBoundary><DemoAuthProvider><DemoLogin /></DemoAuthProvider></DemoErrorBoundary>} />
             <Route path="/demo/invite" element={<DemoErrorBoundary><DemoAuthProvider><DemoInvitePage /></DemoAuthProvider></DemoErrorBoundary>} />
             <Route path="/demo/kb/slideshow" element={<DemoErrorBoundary><DemoAuthProvider><DemoProtectedRoute><KnowledgeBaseSlideshow /></DemoProtectedRoute></DemoAuthProvider></DemoErrorBoundary>} />
@@ -287,24 +287,28 @@ export function App() {
               <Route path="office-map" element={<ProtectedRoute featureFlag="office_map"><OfficeMap /></ProtectedRoute>} />
               <Route path="*" element={<NotFoundFallback />} />
             </Route>
-            <Route path="/course/:id" element={<CourseViewer />} />
+            <Route path="/course/:id" element={<div data-ba-section="course-player-workspace"><CourseViewer /></div>} />
             {/* Deprecated for physical terminals (ADR-004, DEF-001); retained strictly for administrative preview */}
-            <Route path="/kiosk/play/:id" element={<KioskPlayerPage />} />
-            <Route path="/kiosk/pair" element={<KioskPairRoute />} />
+            <Route path="/kiosk/play/:id" element={<div data-ba-section="kiosk-player-workspace"><KioskPlayerPage /></div>} />
+            <Route path="/kiosk/pair" element={<div data-ba-section="kiosk-pairing-screen"><KioskPairRoute /></div>} />
             <Route
               path="/kiosk/terminal"
               element={
-                <KioskErrorBoundary>
-                  <KioskTerminalPage />
-                </KioskErrorBoundary>
+                <div data-ba-section="kiosk-terminal-workspace">
+                  <KioskErrorBoundary>
+                    <KioskTerminalPage />
+                  </KioskErrorBoundary>
+                </div>
               }
             />
             <Route
               path="/kiosk/device/:deviceId"
               element={
-                <KioskErrorBoundary>
-                  <KioskTerminalPage />
-                </KioskErrorBoundary>
+                <div data-ba-section="kiosk-terminal-workspace">
+                  <KioskErrorBoundary>
+                    <KioskTerminalPage />
+                  </KioskErrorBoundary>
+                </div>
               }
             />
           </Routes>

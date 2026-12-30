@@ -6,6 +6,7 @@ import { authService } from '../services/auth.service';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { getErrorMessage } from '../api/client';
+import { trackAppEvent, trackAppFormOutcome } from '../analytics/behavioralAnalytics';
 
 export function ResetPassword() {
   const navigate = useNavigate();
@@ -39,12 +40,24 @@ export function ResetPassword() {
     setLoading(true);
     try {
       await authService.resetPassword({ token, password });
+      trackAppFormOutcome({ form_id: 'app_reset_password', outcome: 'completed' });
+      trackAppEvent('auth_session_event', {
+        action: 'password_reset_completed',
+        role: null,
+        provider: 'local',
+      });
       setSuccess(true);
       toast.success(t('resetPassword.toastSuccess'));
       setTimeout(() => {
         navigate('/login');
       }, 2000);
     } catch (err: any) {
+      trackAppFormOutcome({ form_id: 'app_reset_password', outcome: 'failed' });
+      trackAppEvent('auth_session_event', {
+        action: 'password_reset_failed',
+        role: null,
+        provider: 'local',
+      });
       toast.error(getErrorMessage(err));
     } finally {
       setLoading(false);
@@ -56,7 +69,10 @@ export function ResetPassword() {
       {/* Background glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.08),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.05),transparent_40%)]" />
 
-      <div className="relative w-full max-w-md space-y-8 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-200/60">
+      <div
+        data-ba-section="reset-password-card"
+        className="relative w-full max-w-md space-y-8 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-200/60"
+      >
         <div className="flex flex-col items-center justify-center text-center">
           <div className="relative mb-3 flex items-center justify-center">
             <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 opacity-20 blur-xl pointer-events-none" />

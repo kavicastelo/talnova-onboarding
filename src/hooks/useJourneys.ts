@@ -1,6 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { journeyService } from '../services/journey.service';
 import { Journey } from '../types';
+import {
+  trackAppActivation,
+  trackAppEvent,
+  trackAppFeatureUse,
+} from '../analytics/behavioralAnalytics';
 
 export function useJourneys(options?: { enabled?: boolean }) {
   return useQuery({
@@ -23,6 +28,9 @@ export function useCreateJourney() {
   return useMutation({
     mutationFn: journeyService.createJourney,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'create' });
+      trackAppActivation({ milestone: 'journey_created' });
+      trackAppEvent('journey_lifecycle_event', { action: 'journey_created', count: null });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
       queryClient.invalidateQueries({ queryKey: ['organizationUsage'] });
     },
@@ -35,6 +43,8 @@ export function useUpdateJourney() {
     mutationFn: ({ id, journey }: { id: string; journey: Partial<Journey> }) =>
       journeyService.updateJourney(id, journey),
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'update' });
+      trackAppEvent('journey_lifecycle_event', { action: 'journey_updated', count: null });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
       queryClient.invalidateQueries({ queryKey: ['journey', variables.id] });
     },
@@ -46,6 +56,8 @@ export function useDeleteJourney() {
   return useMutation({
     mutationFn: journeyService.deleteJourney,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'delete' });
+      trackAppEvent('journey_lifecycle_event', { action: 'journey_deleted', count: null });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
       queryClient.invalidateQueries({ queryKey: ['organizationUsage'] });
     },
@@ -58,6 +70,8 @@ export function useAssignJourney() {
     mutationFn: ({ journeyId, employeeId }: { journeyId: string; employeeId: string }) =>
       journeyService.assignJourney(journeyId, employeeId),
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'assign' });
+      trackAppEvent('journey_lifecycle_event', { action: 'journey_assigned', count: 1 });
       queryClient.invalidateQueries({ queryKey: ['journeyAssignments', variables.journeyId] });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
     },
@@ -70,6 +84,11 @@ export function useBulkAssignJourney() {
     mutationFn: ({ journeyId, employeeIds }: { journeyId: string; employeeIds: string[] }) =>
       journeyService.bulkAssignJourneys(journeyId, employeeIds),
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'bulk_assign' });
+      trackAppEvent('journey_lifecycle_event', {
+        action: 'journey_bulk_assigned',
+        count: variables.employeeIds.length,
+      });
       queryClient.invalidateQueries({ queryKey: ['journeyAssignments', variables.journeyId] });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
     },
@@ -90,6 +109,8 @@ export function useDuplicateJourney() {
     mutationFn: ({ id, title }: { id: string; title: string }) =>
       journeyService.duplicateJourney(id, title),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'duplicate' });
+      trackAppEvent('journey_lifecycle_event', { action: 'journey_duplicated', count: null });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
     },
   });
@@ -101,6 +122,8 @@ export function useIssueCertificate() {
     mutationFn: ({ assignmentId, journeyId: _journeyId }: { assignmentId: string; journeyId: string }) =>
       journeyService.issueCertificate(assignmentId),
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'certificates', action: 'issue' });
+      trackAppEvent('journey_lifecycle_event', { action: 'certificate_issued', count: 1 });
       queryClient.invalidateQueries({ queryKey: ['journeyAssignments', variables.journeyId] });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
     },
@@ -121,6 +144,8 @@ export function useExecuteSmartAssignment() {
     mutationFn: ({ journeyId, overrideDueDate }: { journeyId: string; overrideDueDate?: string }) =>
       journeyService.executeSmartAssignment(journeyId, overrideDueDate),
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'smart_assign' });
+      trackAppEvent('journey_lifecycle_event', { action: 'journey_smart_assigned', count: null });
       queryClient.invalidateQueries({ queryKey: ['journeyAssignments', variables.journeyId] });
       queryClient.invalidateQueries({ queryKey: ['smartAssignmentPreview', variables.journeyId] });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
@@ -153,6 +178,8 @@ export function useCloneJourney() {
   return useMutation({
     mutationFn: (journeyId: string) => journeyService.cloneJourney(journeyId),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'journey_builder', action: 'duplicate' });
+      trackAppEvent('journey_lifecycle_event', { action: 'journey_duplicated', count: null });
       queryClient.invalidateQueries({ queryKey: ['journeys'] });
     },
   });

@@ -114,6 +114,13 @@ import { secureStorage } from '../utils/secureStorage';
 import { MobileBottomNav } from './MobileBottomNav';
 import { MobileAppExperienceModal } from './mobile/MobileAppExperienceModal';
 import {
+  normalizeAppRole,
+  resolveAppSectionId,
+  trackAppCtaClick,
+  trackAppEvent,
+  trackAppFeatureUse,
+} from '../analytics/behavioralAnalytics';
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -608,7 +615,17 @@ export function AppShell() {
   const [mobileModalOpen, setMobileModalOpen] = useState(false);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
 
+  const activeSectionId = resolveAppSectionId(location.pathname);
+
   const handleNavClick = (url: string) => (e: React.MouseEvent) => {
+    const targetSection = resolveAppSectionId(url) || null;
+    trackAppFeatureUse({ feature_key: targetSection || 'navigation', action: 'navigate' });
+    trackAppEvent('workspace_navigation_event', {
+      action: 'sidebar_nav_clicked',
+      target_role: null,
+      locale: null,
+      target_section: targetSection,
+    });
     if (isMobile) {
       setOpen(false);
     }
@@ -638,6 +655,11 @@ export function AppShell() {
 
   const handleLogout = async () => {
     try {
+      trackAppEvent('auth_session_event', {
+        action: 'logout',
+        role: normalizeAppRole(effectiveRole),
+        provider: null,
+      });
       await authService.logout();
       toast.success(t('user.logoutSuccess', 'Successfully logged out.'));
       setTimeout(() => {
@@ -647,7 +669,20 @@ export function AppShell() {
       toast.error(t('user.logoutFailed', 'Failed to log out.'));
     }
   };
-  useCommandPaletteHotkey(setPaletteOpen);
+  useCommandPaletteHotkey((updater) => {
+    setPaletteOpen((prev) => {
+      const next = updater(prev);
+      if (!prev && next) {
+        trackAppEvent('workspace_navigation_event', {
+          action: 'command_palette_opened',
+          target_role: null,
+          locale: null,
+          target_section: null,
+        });
+      }
+      return next;
+    });
+  });
   const { data: notifications = [] } = useNotifications();
   const { data: unreadCount = 0 } = useUnreadNotificationCount();
   const markReadMutation = useMarkNotificationRead();
@@ -765,6 +800,12 @@ export function AppShell() {
 
   const switchRole = (next: Role) => {
     const action = () => {
+      trackAppEvent('workspace_navigation_event', {
+        action: 'role_view_switched',
+        target_role: normalizeAppRole(next),
+        locale: null,
+        target_section: null,
+      });
       setRole(next);
       if (next === 'super_admin') {
         navigate('/super-admin');
@@ -1017,7 +1058,16 @@ export function AppShell() {
 
             <div className="flex items-center gap-2">
               <button
-                onClick={() => setPaletteOpen(true)}
+                onClick={() => {
+                  trackAppCtaClick({ cta_id: 'open_command_palette', cta_location: 'app_header' });
+                  trackAppEvent('workspace_navigation_event', {
+                    action: 'command_palette_opened',
+                    target_role: null,
+                    locale: null,
+                    target_section: null,
+                  });
+                  setPaletteOpen(true);
+                }}
                 className="hidden items-center gap-2 rounded-md border bg-muted/40 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted md:flex md:w-64 lg:w-72">
 
                 <Search className="h-4 w-4" />
@@ -1030,7 +1080,16 @@ export function AppShell() {
                 variant="ghost"
                 size="icon"
                 className="md:hidden"
-                onClick={() => setPaletteOpen(true)}
+                onClick={() => {
+                  trackAppCtaClick({ cta_id: 'open_command_palette', cta_location: 'app_header' });
+                  trackAppEvent('workspace_navigation_event', {
+                    action: 'command_palette_opened',
+                    target_role: null,
+                    locale: null,
+                    target_section: null,
+                  });
+                  setPaletteOpen(true);
+                }}
                 aria-label={t('search', 'Search…')}>
 
                 <Search className="h-5 w-5" />
@@ -1040,7 +1099,16 @@ export function AppShell() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setMobileModalOpen(true)}
+                onClick={() => {
+                  trackAppCtaClick({ cta_id: 'open_mobile_apps_hub', cta_location: 'app_header' });
+                  trackAppEvent('workspace_navigation_event', {
+                    action: 'mobile_apps_modal_opened',
+                    target_role: null,
+                    locale: null,
+                    target_section: null,
+                  });
+                  setMobileModalOpen(true);
+                }}
                 className="hidden lg:flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground border border-border/50 hover:bg-muted/50 px-2.5 h-8"
                 title="Talnova Mobile Apps for iOS, Android & PWA"
               >
@@ -1126,7 +1194,16 @@ export function AppShell() {
                         <Badge variant="secondary">{t('notifications.new', { count: unreadCount, defaultValue: `${unreadCount} new` })}</Badge>
                         {unreadCount > 0 && (
                           <button
-                            onClick={() => markAllReadMutation.mutate()}
+                            onClick={() => {
+                              trackAppFeatureUse({ feature_key: 'notifications', action: 'mark_all_read' });
+                              trackAppEvent('workspace_navigation_event', {
+                                action: 'notifications_marked_all_read',
+                                target_role: null,
+                                locale: null,
+                                target_section: null,
+                              });
+                              markAllReadMutation.mutate();
+                            }}
                             className="text-xs text-primary hover:underline font-normal">
                             {t('notifications.markAllRead', 'Mark all read')}
                           </button>
@@ -1142,6 +1219,13 @@ export function AppShell() {
                           <DropdownMenuItem
                             key={n.id}
                             onClick={() => {
+                              trackAppFeatureUse({ feature_key: 'notifications', action: 'read' });
+                              trackAppEvent('workspace_navigation_event', {
+                                action: 'notification_clicked',
+                                target_role: null,
+                                locale: null,
+                                target_section: n.deepLink ? resolveAppSectionId(n.deepLink) || null : null,
+                              });
                               if (!n.isRead) markReadMutation.mutate(n.id);
                               if (n.deepLink) navigate(n.deepLink);
                             }}
@@ -1168,7 +1252,13 @@ export function AppShell() {
           </header>
 
           <main className="flex-1 overflow-auto p-4 lg:p-6">
-            <Outlet />
+            {activeSectionId ? (
+              <div key={activeSectionId} data-ba-section={activeSectionId}>
+                <Outlet />
+              </div>
+            ) : (
+              <Outlet />
+            )}
           </main>
         </div>
       </div>

@@ -6,6 +6,7 @@ import {
   type ApiObservabilityParams,
 } from '../services/superAdmin.service';
 import { apiClient } from '../api/client';
+import { trackAppEvent, trackAppFeatureUse } from '../analytics/behavioralAnalytics';
 
 export function useSuperAdminStats() {
   return useQuery({
@@ -44,6 +45,8 @@ export function useCreateOrganization() {
   return useMutation({
     mutationFn: superAdminService.createOrganization,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'create_org' });
+      trackAppEvent('super_admin_governance_event', { action: 'org_created', target_status: 'Active' });
       queryClient.invalidateQueries({ queryKey: ['superAdminOrganizations'] });
     },
   });
@@ -55,6 +58,8 @@ export function useUpdateOrganization() {
     mutationFn: ({ id, data }: { id: string; data: any }) =>
       superAdminService.updateOrganization(id, data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'update_org' });
+      trackAppEvent('super_admin_governance_event', { action: 'org_updated', target_status: null });
       queryClient.invalidateQueries({ queryKey: ['superAdminOrganizations'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminTelemetry'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminStats'] });
@@ -67,7 +72,12 @@ export function useToggleOrganizationStatus() {
   return useMutation({
     mutationFn: ({ id, status }: { id: string; status: 'Active' | 'Suspended' }) =>
       superAdminService.toggleOrganizationStatus(id, status),
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'toggle_org_status' });
+      trackAppEvent('super_admin_governance_event', {
+        action: 'org_status_toggled',
+        target_status: variables.status,
+      });
       queryClient.invalidateQueries({ queryKey: ['superAdminOrganizations'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminTelemetry'] });
     },
@@ -79,7 +89,12 @@ export function useDeleteOrganization() {
   return useMutation({
     mutationFn: ({ id, mode }: { id: string; mode?: 'soft' | 'hard' }) =>
       superAdminService.deleteOrganization(id, mode),
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'delete_org' });
+      trackAppEvent('super_admin_governance_event', {
+        action: 'org_deleted',
+        target_status: variables.mode || 'soft',
+      });
       queryClient.invalidateQueries({ queryKey: ['superAdminOrganizations'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminTelemetry'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminStats'] });
@@ -92,6 +107,8 @@ export function useRestoreOrganization() {
   return useMutation({
     mutationFn: (id: string) => superAdminService.restoreOrganization(id),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'restore_org' });
+      trackAppEvent('super_admin_governance_event', { action: 'org_restored', target_status: 'Active' });
       queryClient.invalidateQueries({ queryKey: ['superAdminOrganizations'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminTelemetry'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminStats'] });
@@ -129,6 +146,8 @@ export function useCreateInvoice() {
   return useMutation({
     mutationFn: superAdminService.createInvoice,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'create_invoice' });
+      trackAppEvent('super_admin_governance_event', { action: 'invoice_updated', target_status: 'created' });
       queryClient.invalidateQueries({ queryKey: ['superAdminInvoices'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminTelemetry'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminFinance'] });
@@ -209,6 +228,8 @@ export function useForceLogoutUser() {
   return useMutation({
     mutationFn: (id: string) => superAdminService.forceLogoutUser(id),
     onSuccess: (_data, id) => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'force_logout_user' });
+      trackAppEvent('super_admin_governance_event', { action: 'session_terminated', target_status: null });
       queryClient.invalidateQueries({ queryKey: ['superAdminUsers'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminUser360', id] });
       queryClient.invalidateQueries({ queryKey: ['superAdminSessions'] });
@@ -229,6 +250,8 @@ export function useRevokeSession() {
   return useMutation({
     mutationFn: (sessionId: string) => superAdminService.revokeSession(sessionId),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'revoke_session' });
+      trackAppEvent('super_admin_governance_event', { action: 'session_terminated', target_status: null });
       queryClient.invalidateQueries({ queryKey: ['superAdminSessions'] });
     },
   });
@@ -397,6 +420,8 @@ export function useToggleFeatureFlag() {
     mutationFn: ({ key, data }: { key: string; data: any }) =>
       superAdminService.toggleFeatureFlag(key, data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'toggle_feature_flag' });
+      trackAppEvent('super_admin_governance_event', { action: 'feature_flag_updated', target_status: 'toggled' });
       queryClient.invalidateQueries({ queryKey: ['superAdminFeatureFlags'] });
     },
   });
@@ -408,6 +433,8 @@ export function useUpdateFeatureFlag() {
     mutationFn: ({ key, data }: { key: string; data: any }) =>
       superAdminService.updateFeatureFlag(key, data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'update_feature_flag' });
+      trackAppEvent('super_admin_governance_event', { action: 'feature_flag_updated', target_status: 'updated' });
       queryClient.invalidateQueries({ queryKey: ['superAdminFeatureFlags'] });
     },
   });
@@ -418,6 +445,8 @@ export function useCreateFeatureFlag() {
   return useMutation({
     mutationFn: (data: any) => superAdminService.createFeatureFlag(data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'create_feature_flag' });
+      trackAppEvent('super_admin_governance_event', { action: 'feature_flag_updated', target_status: 'created' });
       queryClient.invalidateQueries({ queryKey: ['superAdminFeatureFlags'] });
     },
   });
@@ -498,7 +527,12 @@ export function useUpdateAlertStatus() {
       status: string;
       resolutionNotes?: string;
     }) => superAdminService.updateAlertStatus(id, status, resolutionNotes),
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'update_alert' });
+      trackAppEvent('super_admin_governance_event', {
+        action: 'alert_updated',
+        target_status: variables.status || null,
+      });
       queryClient.invalidateQueries({ queryKey: ['superAdminAlerts'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminStats'] });
     },
@@ -537,6 +571,11 @@ export function useUpdatePlatformSettings() {
   return useMutation({
     mutationFn: (data: any) => superAdminService.updatePlatformSettings(data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'update_platform_settings' });
+      trackAppEvent('super_admin_governance_event', {
+        action: 'platform_settings_updated',
+        target_status: null,
+      });
       queryClient.invalidateQueries({ queryKey: ['superAdminPlatformSettings'] });
     },
   });
@@ -583,6 +622,8 @@ export function useCreatePackage() {
   return useMutation({
     mutationFn: (payload: any) => superAdminService.createPackage(payload),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'create_package' });
+      trackAppEvent('super_admin_governance_event', { action: 'package_updated', target_status: 'created' });
       queryClient.invalidateQueries({ queryKey: ['superAdminPackages'] });
     },
   });
@@ -594,6 +635,8 @@ export function useUpdatePackage() {
     mutationFn: ({ id, payload }: { id: string; payload: any }) =>
       superAdminService.updatePackage(id, payload),
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'update_package' });
+      trackAppEvent('super_admin_governance_event', { action: 'package_updated', target_status: 'updated' });
       queryClient.invalidateQueries({ queryKey: ['superAdminPackages'] });
       queryClient.invalidateQueries({ queryKey: ['superAdminPackage', variables.id] });
     },
@@ -605,6 +648,8 @@ export function useDeletePackage() {
   return useMutation({
     mutationFn: (id: string) => superAdminService.deletePackage(id),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'delete_package' });
+      trackAppEvent('super_admin_governance_event', { action: 'package_updated', target_status: 'deleted' });
       queryClient.invalidateQueries({ queryKey: ['superAdminPackages'] });
     },
   });
@@ -615,6 +660,8 @@ export function useClonePackage() {
   return useMutation({
     mutationFn: (id: string) => superAdminService.clonePackage(id),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'clone_package' });
+      trackAppEvent('super_admin_governance_event', { action: 'package_updated', target_status: 'cloned' });
       queryClient.invalidateQueries({ queryKey: ['superAdminPackages'] });
     },
   });
@@ -632,6 +679,8 @@ export function useAssignOrganizationPackage() {
       return superAdminService.assignOrganizationPackage(targetOrgId, targetPayload);
     },
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'super_admin_console', action: 'assign_package' });
+      trackAppEvent('super_admin_governance_event', { action: 'package_updated', target_status: 'assigned' });
       const targetOrgId = variables.orgId || variables.id;
       if (targetOrgId) {
         queryClient.invalidateQueries({ queryKey: ['superAdminOrganization360', targetOrgId] });

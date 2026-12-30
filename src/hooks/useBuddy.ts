@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import buddyService, { BuddyProfile } from '../services/buddy.service';
+import { trackAppEvent, trackAppFeatureUse } from '../analytics/behavioralAnalytics';
 
 export function useAvailableBuddies() {
   return useQuery({
@@ -41,6 +42,8 @@ export function useRegisterBuddy() {
   return useMutation({
     mutationFn: (data: Partial<BuddyProfile>) => buddyService.registerProfile(data),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'buddy_program', action: 'register' });
+      trackAppEvent('buddy_program_event', { action: 'buddy_registered', sentiment: null });
       queryClient.invalidateQueries({ queryKey: ['availableBuddies'] });
       queryClient.invalidateQueries({ queryKey: ['myBuddyProfile'] });
     },
@@ -60,6 +63,8 @@ export function useAssignBuddy() {
       checklistTemplate?: string;
     }) => buddyService.assignBuddy(newHireUserId, buddyUserId, checklistTemplate),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'buddy_program', action: 'assign' });
+      trackAppEvent('buddy_program_event', { action: 'buddy_assigned', sentiment: null });
       queryClient.invalidateQueries({ queryKey: ['myBuddy'] });
       queryClient.invalidateQueries({ queryKey: ['myMentees'] });
       queryClient.invalidateQueries({ queryKey: ['availableBuddies'] });
@@ -74,6 +79,8 @@ export function useUpdateBuddyChecklist() {
     mutationFn: ({ assignmentId, taskId, completed }: { assignmentId: string; taskId: string; completed: boolean }) =>
       buddyService.updateChecklistTask(assignmentId, taskId, completed),
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'buddy_program', action: 'update_checklist' });
+      trackAppEvent('buddy_program_event', { action: 'checklist_updated', sentiment: null });
       queryClient.invalidateQueries({ queryKey: ['myBuddy'] });
       queryClient.invalidateQueries({ queryKey: ['myMentees'] });
     },
@@ -90,7 +97,12 @@ export function useLogBuddyCheckin() {
       assignmentId: string;
       payload: { notes: string; rating?: number; sentiment?: 'positive' | 'neutral' | 'challenged' };
     }) => buddyService.logBuddyCheckin(assignmentId, payload),
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'buddy_program', action: 'log_checkin' });
+      trackAppEvent('buddy_program_event', {
+        action: 'checkin_logged',
+        sentiment: variables.payload.sentiment ?? null,
+      });
       queryClient.invalidateQueries({ queryKey: ['myBuddy'] });
       queryClient.invalidateQueries({ queryKey: ['myMentees'] });
       queryClient.invalidateQueries({ queryKey: ['buddyAssignments'] });

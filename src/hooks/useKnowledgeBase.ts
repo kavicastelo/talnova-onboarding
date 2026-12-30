@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { knowledgeBaseService } from '../services/knowledgeBase.service';
+import { trackAppEvent, trackAppFeatureUse } from '../analytics/behavioralAnalytics';
 
 export function useKbCategories() {
   return useQuery({
@@ -28,6 +29,8 @@ export function useCreateKbArticle() {
   return useMutation({
     mutationFn: knowledgeBaseService.createArticle,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'knowledge_base', action: 'create_article' });
+      trackAppEvent('knowledge_base_event', { action: 'article_created' });
       queryClient.invalidateQueries({ queryKey: ['kbArticles'] });
       queryClient.invalidateQueries({ queryKey: ['kbCategories'] });
     },
@@ -40,6 +43,8 @@ export function useUpdateKbArticle() {
     mutationFn: ({ id, data }: { id: string; data: any }) =>
       knowledgeBaseService.updateArticle(id, data),
     onSuccess: (_, variables) => {
+      trackAppFeatureUse({ feature_key: 'knowledge_base', action: 'update_article' });
+      trackAppEvent('knowledge_base_event', { action: 'article_updated' });
       queryClient.invalidateQueries({ queryKey: ['kbArticles'] });
       queryClient.invalidateQueries({ queryKey: ['kbArticle', variables.id] });
       queryClient.invalidateQueries({ queryKey: ['kbCategories'] });
@@ -52,6 +57,8 @@ export function useDeleteKbArticle() {
   return useMutation({
     mutationFn: knowledgeBaseService.deleteArticle,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'knowledge_base', action: 'delete_article' });
+      trackAppEvent('knowledge_base_event', { action: 'article_deleted' });
       queryClient.invalidateQueries({ queryKey: ['kbArticles'] });
       queryClient.invalidateQueries({ queryKey: ['kbCategories'] });
     },
@@ -63,6 +70,8 @@ export function usePublishKbArticle() {
   return useMutation({
     mutationFn: knowledgeBaseService.publishArticle,
     onSuccess: (_, id) => {
+      trackAppFeatureUse({ feature_key: 'knowledge_base', action: 'publish_article' });
+      trackAppEvent('knowledge_base_event', { action: 'article_published' });
       queryClient.invalidateQueries({ queryKey: ['kbArticles'] });
       queryClient.invalidateQueries({ queryKey: ['kbArticle', id] });
       queryClient.invalidateQueries({ queryKey: ['kbCategories'] });
@@ -75,6 +84,8 @@ export function useArchiveKbArticle() {
   return useMutation({
     mutationFn: knowledgeBaseService.archiveArticle,
     onSuccess: (_, id) => {
+      trackAppFeatureUse({ feature_key: 'knowledge_base', action: 'archive_article' });
+      trackAppEvent('knowledge_base_event', { action: 'article_archived' });
       queryClient.invalidateQueries({ queryKey: ['kbArticles'] });
       queryClient.invalidateQueries({ queryKey: ['kbArticle', id] });
       queryClient.invalidateQueries({ queryKey: ['kbCategories'] });
@@ -95,6 +106,8 @@ export function useCreateQuickLink() {
   return useMutation({
     mutationFn: knowledgeBaseService.createQuickLink,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'knowledge_base', action: 'create_quick_link' });
+      trackAppEvent('knowledge_base_event', { action: 'quick_link_created' });
       queryClient.invalidateQueries({ queryKey: ['quickLinks'] });
     },
   });
@@ -116,6 +129,8 @@ export function useDeleteQuickLink() {
   return useMutation({
     mutationFn: knowledgeBaseService.deleteQuickLink,
     onSuccess: () => {
+      trackAppFeatureUse({ feature_key: 'knowledge_base', action: 'delete_quick_link' });
+      trackAppEvent('knowledge_base_event', { action: 'quick_link_deleted' });
       queryClient.invalidateQueries({ queryKey: ['quickLinks'] });
     },
   });

@@ -139,10 +139,9 @@ describe('Behavioral Analytics SDK v0.1.0 Integration — Talnova Onboard Demo',
       expect(csp).toContain("object-src 'none'");
     });
 
-    it('leaves root index.html untouched without the demo SDK script', () => {
+    it('leaves root index.html without the demo project key', () => {
       const rootHtml = fs.readFileSync(rootIndexHtmlPath, 'utf8');
       expect(rootHtml).not.toContain(ANALYTICS_CONFIG.projectKey);
-      expect(rootHtml).not.toContain('cdn.analytics.talnova.io/cdn/v0.1.0/analytics.min.js');
     });
   });
 

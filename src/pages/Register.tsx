@@ -7,6 +7,15 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { getErrorMessage, setAccessToken } from '../api/client';
 import { useRole } from '../context/RoleContext';
+import {
+  normalizeAppRole,
+  trackAppActivation,
+  trackAppConversion,
+  trackAppCtaClick,
+  trackAppEvent,
+  trackAppFormOutcome,
+  trackAppSignup,
+} from '../analytics/behavioralAnalytics';
 
 export function Register() {
   const navigate = useNavigate();
@@ -44,8 +53,16 @@ export function Register() {
       .verifyInvitation(inviteToken)
       .then((data) => {
         setInviteData(data);
+        trackAppEvent('workspace_onboarding_signup', {
+          action: 'invite_verified',
+          role: normalizeAppRole(data?.role),
+        });
       })
       .catch((err) => {
+        trackAppEvent('workspace_onboarding_signup', {
+          action: 'invite_invalid',
+          role: null,
+        });
         setInviteError(getErrorMessage(err) || t('register.invitation.invalidFallback'));
       })
       .finally(() => {
@@ -83,12 +100,25 @@ export function Register() {
         ? data.user.roles
         : [assignedRole]) as any;
 
+      trackAppFormOutcome({ form_id: 'app_accept_invite', outcome: 'completed' });
+      trackAppSignup({ method: 'invitation', plan: 'tenant_member' });
+      trackAppActivation({ milestone: 'invitation_accepted' });
+      trackAppEvent('workspace_onboarding_signup', {
+        action: 'invite_accepted',
+        role: normalizeAppRole(assignedRole),
+      });
+
       setRole(assignedRole);
       setRoles(assignedRoles);
 
       toast.success(t('register.invitation.toastActivated'));
       navigate('/');
     } catch (err: any) {
+      trackAppFormOutcome({ form_id: 'app_accept_invite', outcome: 'failed' });
+      trackAppEvent('workspace_onboarding_signup', {
+        action: 'invite_accept_failed',
+        role: null,
+      });
       toast.error(getErrorMessage(err) || t('register.invitation.toastFailed'));
     } finally {
       setAcceptLoading(false);
@@ -114,6 +144,11 @@ export function Register() {
       toast.error(t('register.toastOrgAndUrlRequired'));
       return;
     }
+    trackAppCtaClick({ cta_id: 'register_next_step', cta_location: 'register_workspace' });
+    trackAppEvent('workspace_onboarding_signup', {
+      action: 'step_advanced',
+      role: 'owner',
+    });
     setStep(2);
   };
 
@@ -130,6 +165,7 @@ export function Register() {
     }
 
     setLoading(true);
+    trackAppCtaClick({ cta_id: 'create_workspace', cta_location: 'register_workspace' });
     try {
       const data = await authService.register({
         orgName,
@@ -147,12 +183,25 @@ export function Register() {
         localStorage.setItem('talnova_last_activity', String(Date.now()));
       }
       const userRole = (data?.user?.role || 'owner') as any;
+      trackAppFormOutcome({ form_id: 'app_register_workspace', outcome: 'completed' });
+      trackAppSignup({ method: 'email', plan: 'workspace' });
+      trackAppActivation({ milestone: 'workspace_created' });
+      trackAppConversion({ conversion_key: 'workspace_registered' });
+      trackAppEvent('workspace_onboarding_signup', {
+        action: 'workspace_created',
+        role: 'owner',
+      });
       setRole(userRole);
       setRoles([userRole]);
 
       toast.success(t('register.toastWorkspaceCreated'));
       navigate('/');
     } catch (err: any) {
+      trackAppFormOutcome({ form_id: 'app_register_workspace', outcome: 'failed' });
+      trackAppEvent('workspace_onboarding_signup', {
+        action: 'workspace_creation_failed',
+        role: 'owner',
+      });
       toast.error(getErrorMessage(err));
     } finally {
       setLoading(false);
@@ -176,7 +225,7 @@ export function Register() {
         {/* INVITATION ACCEPTANCE VIEW                                */}
         {/* ========================================================= */}
         {inviteToken ? (
-          <div>
+          <div data-ba-section="accept-invite-card">
             {isVerifying ? (
               <div className="py-12 flex flex-col items-center justify-center space-y-4 text-center">
                 <Loader2 className="h-10 w-10 animate-spin text-indigo-600" />
@@ -328,7 +377,7 @@ export function Register() {
           /* ========================================================= */
           /* NEW WORKSPACE REGISTRATION VIEW                           */
           /* ========================================================= */
-          <>
+          <div data-ba-section="register-workspace-card">
             <div className="flex flex-col items-center justify-center text-center">
               <div className="relative mb-3 flex items-center justify-center">
                 <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 opacity-20 blur-xl pointer-events-none" />
@@ -541,7 +590,7 @@ export function Register() {
                 </Link>
               </p>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>
